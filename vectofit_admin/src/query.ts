@@ -1,5 +1,8 @@
-﻿import { QueryClient } from "@tanstack/react-query";
+import { QueryClient } from "@tanstack/react-query";
 export const queryKeys = {
+  users: ["users"] as const,
+  activityLogs: ["activity-logs"] as const,
+  currentUser: ["current-user"] as const,
   session: ["auth", "session"] as const,
   publicSession: ["auth", "public-session"] as const,
   datasets: ["datasets"] as const,
@@ -10,7 +13,9 @@ export const queryKeys = {
   models: ["models"] as const,
   model: (id: number) => ["models", id] as const,
   training: ["training"] as const,
-  pilot: ["pilot"] as const,
+  inferenceHistory: (page: number) => ["inference-history", page] as const,
+  inferenceSimulation: (id: number) => ["inference-simulation", id] as const,
+  evaluationResults: ["evaluation-results"] as const,
 };
 export const queryClient = new QueryClient({
   defaultOptions: {

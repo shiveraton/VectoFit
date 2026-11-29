@@ -82,11 +82,17 @@ class KneeAnnotationField(serializers.Field):
         if not isinstance(value, dict):
             raise serializers.ValidationError("Expected an annotation object or null.")
         required = {"left", "right", "notes"}
-        allowed = required | {"symmetry_observation"}
+        allowed = required | {"symmetry_observation", "cautions"}
         if not required.issubset(value) or set(value) - allowed:
             raise serializers.ValidationError(
                 "Annotation fields are incomplete or unexpected."
             )
+        if "cautions" in value:
+            cautions = value["cautions"]
+            if (not isinstance(cautions, dict)
+                or set(cautions) != {"lateral_foot_shift", "poor_visibility"}
+                or any(type(flag) is not bool for flag in cautions.values())):
+                raise serializers.ValidationError("Invalid annotation cautions.")
         allowed_grades = {"aligned", "borderline", "deviated", "unassessable"}
         allowed_directions = {"valgus", "varus", "none", "uncertain"}
         for side in ("left", "right"):
@@ -102,7 +108,7 @@ class KneeAnnotationField(serializers.Field):
                 raise serializers.ValidationError(f"Invalid {side} knee direction.")
         if not isinstance(value["notes"], str):
             raise serializers.ValidationError("Notes must be text.")
-        return {key: value[key] for key in required}
+        return {key: value[key] for key in required | {"cautions"} if key in value}
 
 
 class DatasetSampleSerializer(serializers.ModelSerializer):

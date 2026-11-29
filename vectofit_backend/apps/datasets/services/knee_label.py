@@ -21,7 +21,7 @@ def knee_target(annotation: Mapping[str, Mapping[str, str | None]]) -> str:
     return "good"
 
 
-def knee_label_evidence(sample):
+def knee_label_evidence(sample, use_adjudication=True):
     records = list(_latest_by_annotator(sample).values())
     targets = {
         knee_target(record.annotation)
@@ -33,7 +33,23 @@ def knee_label_evidence(sample):
         target = "disputed"
     elif targets:
         target = targets.pop()
+    adjudication = getattr(sample, "knee_adjudication", None) if use_adjudication else None
+    decision = None
+    if adjudication is not None:
+        current_ids = sorted(record.pk for record in records)
+        valid = current_ids == sorted(adjudication.source_record_ids)
+        decision = {
+            "id": adjudication.pk,
+            "annotation": adjudication.annotation,
+            "adjudicator": adjudication.adjudicator,
+            "decision_date": adjudication.decision_date.isoformat(),
+            "source_record_ids": adjudication.source_record_ids,
+            "import_sha256": adjudication.import_sha256,
+            "status": "current" if valid else "stale",
+        }
+        target = knee_target(adjudication.annotation) if valid else "stale_adjudication"
     return {
+        "adjudication": decision,
         "target": target,
         "annotations": [
             {

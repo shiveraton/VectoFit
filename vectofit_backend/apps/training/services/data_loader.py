@@ -430,6 +430,7 @@ def prepare_knee_samples(
             )
         samples = dataset.samples.select_related(
             "dataset__view_angle",
+            "knee_adjudication",
             "dataset_video__view_angle",
             "dataset_video__participant",
             "rep_assessment__session__body_profile",
@@ -476,6 +477,7 @@ def prepare_knee_samples(
             evidence = knee_label_evidence(sample)
             result.annotation_evidence.append({"sample_id": sample.pk, **evidence})
             annotations = evidence["annotations"]
+            decision = evidence["adjudication"]
             active = [
                 record for record in annotations if record["annotation"] is not None
             ]
@@ -485,8 +487,11 @@ def prepare_knee_samples(
                 )
                 continue
             try:
-                for record in active:
-                    KneeAnnotationField().to_internal_value(record["annotation"])
+                if decision and decision["status"] == "current":
+                    KneeAnnotationField().to_internal_value(decision["annotation"])
+                else:
+                    for record in active:
+                        KneeAnnotationField().to_internal_value(record["annotation"])
             except (ValidationError, TypeError, KeyError):
                 exclude(
                     "incomplete_annotation",
@@ -564,6 +569,7 @@ def prepare_knee_samples(
                         {record["annotator_id"] for record in active}
                     ),
                     "knee_annotations": annotations,
+                    "adjudication": evidence.get("adjudication"),
                     "annotated_at": (
                         sample.annotated_at.isoformat() if sample.annotated_at else None
                     ),

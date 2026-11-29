@@ -262,6 +262,16 @@ class KneeAnnotation(models.Model):
         return f"KneeAnnotation(sample={self.sample_id})"
 
 
+class KneeAdjudication(models.Model):
+    sample = models.OneToOneField(DatasetSample, on_delete=models.PROTECT, related_name="knee_adjudication")
+    annotation = models.JSONField()
+    adjudicator = models.CharField(max_length=150)
+    decision_date = models.DateField()
+    source_record_ids = models.JSONField()
+    import_sha256 = models.CharField(max_length=64)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
 class DatasetVideo(models.Model):
     class Status(models.TextChoices):
         PENDING = "PENDING", "Pending"

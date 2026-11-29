@@ -6,7 +6,7 @@ from apps.datasets.serializers import KneeAnnotationField
 
 
 def consensus_labels(sample):
-    evidence = knee_label_evidence(sample)
+    evidence = knee_label_evidence(sample, use_adjudication=False)
     records = [row for row in evidence["annotations"] if row["annotation"] is not None]
     if not records:
         return dict.fromkeys(("left_knee", "right_knee", "overall"), "missing")

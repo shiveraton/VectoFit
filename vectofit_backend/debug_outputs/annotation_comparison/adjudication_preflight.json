@@ -1,0 +1,78 @@
+{
+  "rows": 119,
+  "unique_sample_ids": 119,
+  "final_target_counts": {
+    "good": 34,
+    "bad": 85
+  },
+  "adjudicator_values": {
+    "EXP": 119
+  },
+  "decision_date_values": {
+    "10/28/2026": 119
+  },
+  "missing_direction_decisions": [
+    {
+      "sample_id": "548",
+      "video_id": "mdy_P02_front_v1",
+      "rep_number": "4",
+      "side": "left",
+      "A_grade": "deviated",
+      "A_direction": "valgus",
+      "B_grade": "deviated",
+      "B_direction": "varus",
+      "final_grade": "deviated",
+      "final_direction": ""
+    },
+    {
+      "sample_id": "548",
+      "video_id": "mdy_P02_front_v1",
+      "rep_number": "4",
+      "side": "right",
+      "A_grade": "deviated",
+      "A_direction": "valgus",
+      "B_grade": "deviated",
+      "B_direction": "varus",
+      "final_grade": "deviated",
+      "final_direction": ""
+    },
+    {
+      "sample_id": "695",
+      "video_id": "mdy_P09_front_v2",
+      "rep_number": "3",
+      "side": "left",
+      "A_grade": "aligned",
+      "A_direction": "none",
+      "B_grade": "aligned",
+      "B_direction": "none",
+      "final_grade": "deviated",
+      "final_direction": ""
+    },
+    {
+      "sample_id": "696",
+      "video_id": "mdy_P09_front_v2",
+      "rep_number": "4",
+      "side": "left",
+      "A_grade": "aligned",
+      "A_direction": "none",
+      "B_grade": "aligned",
+      "B_direction": "none",
+      "final_grade": "deviated",
+      "final_direction": ""
+    },
+    {
+      "sample_id": "878",
+      "video_id": "zen_P17_front",
+      "rep_number": "1",
+      "side": "right",
+      "A_grade": "deviated",
+      "A_direction": "varus",
+      "B_grade": "deviated",
+      "B_direction": "valgus",
+      "final_grade": "deviated",
+      "final_direction": ""
+    }
+  ],
+  "database_modified": false,
+  "status": "Awaiting expert directions and date clarification; no import prepared or applied."
+}

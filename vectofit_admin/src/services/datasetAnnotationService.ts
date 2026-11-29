@@ -3,11 +3,15 @@ import client from "../config/client";
 import { initializeCsrf, publicClient } from "../config/publicAuth";
 const isPublic = import.meta.env.MODE === "public";
 
-export type KneeAlignmentGrade = "aligned" | "deviated";
+export type KneeAlignmentGrade =
+  | "aligned"
+  | "borderline"
+  | "deviated"
+  | "unassessable";
 
-export type KneeDeviationDirection = "valgus" | "varus" | "none";
+export type KneeDeviationDirection = "valgus" | "varus" | "none" | "uncertain";
 
-export type TargetLabel = "good" | "bad";
+export type TargetLabel = "good" | "bad" | "borderline" | "unassessable";
 
 export interface KneeSideAnnotation {
   grade: KneeAlignmentGrade | null;
@@ -17,13 +21,7 @@ export interface KneeSideAnnotation {
 export interface KneeAnnotation {
   left: KneeSideAnnotation;
   right: KneeSideAnnotation;
-  cautions?: AnnotationCautions;
   notes: string;
-}
-
-export interface AnnotationCautions {
-  lateral_foot_shift: boolean;
-  poor_visibility: boolean;
 }
 
 export interface RepAssessment {
@@ -93,10 +91,6 @@ export const emptyKneeAnnotation = (): KneeAnnotation => ({
   left: { grade: null, direction: null },
   right: { grade: null, direction: null },
   notes: "",
-  cautions: {
-    lateral_foot_shift: false,
-    poor_visibility: false,
-  },
 });
 
 export const datasetAnnotationService = {
@@ -145,10 +139,7 @@ export const datasetAnnotationService = {
   },
 };
 
-export function annotationRequestError(
-  error: unknown,
-  fallback: string,
-): string {
+export function annotationRequestError(error: unknown, fallback: string): string {
   if (!axios.isAxiosError(error)) {
     return error instanceof Error ? error.message : fallback;
   }
@@ -166,11 +157,8 @@ export function annotationRequestError(
     );
     if (messages.length) return messages.join(" ");
   }
-  if (status === 401)
-    return "Your session expired. Sign in again before saving.";
-  if (status === 403)
-    return "Saving was denied. Reload the page and check your annotation access.";
-  if (status === 404)
-    return "This repetition is no longer available for your account. Reload the dataset.";
+  if (status === 401) return "Your session expired. Sign in again before saving.";
+  if (status === 403) return "Saving was denied. Reload the page and check your annotation access.";
+  if (status === 404) return "This repetition is no longer available for your account. Reload the dataset.";
   return `${fallback} The server returned HTTP ${status}.`;
 }

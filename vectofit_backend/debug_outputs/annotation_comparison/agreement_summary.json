@@ -1,0 +1,646 @@
+{
+  "dataset_id": 21,
+  "A": "annotator_01",
+  "B": "annotator_02",
+  "repetitions": 369,
+  "input_hashes_verified": true,
+  "method": "Latest exported ratings; unweighted Cohen kappa; missing/cleared/invalid values excluded per metric. Binary target excludes borderline/unassessable. Original files unchanged.",
+  "rating_status": {
+    "A": {
+      "rated": 369
+    },
+    "B": {
+      "rated": 369
+    }
+  },
+  "rubrics": {
+    "A": {
+      "knee_binary_v1": 369
+    },
+    "B": {
+      "knee_binary_v1": 369
+    }
+  },
+  "overall": {
+    "left_grade": {
+      "paired": 369,
+      "excluded": 0,
+      "agreed": 286,
+      "disagreed": 83,
+      "agreement_percent": 77.50677506775068,
+      "cohens_kappa": 0.5317903169094828,
+      "A_counts": {
+        "aligned": 136,
+        "deviated": 233
+      },
+      "B_counts": {
+        "deviated": 212,
+        "aligned": 157
+      },
+      "confusion_matrix": {
+        "aligned": {
+          "aligned": 105,
+          "borderline": 0,
+          "deviated": 31,
+          "unassessable": 0
+        },
+        "borderline": {
+          "aligned": 0,
+          "borderline": 0,
+          "deviated": 0,
+          "unassessable": 0
+        },
+        "deviated": {
+          "aligned": 52,
+          "borderline": 0,
+          "deviated": 181,
+          "unassessable": 0
+        },
+        "unassessable": {
+          "aligned": 0,
+          "borderline": 0,
+          "deviated": 0,
+          "unassessable": 0
+        }
+      }
+    },
+    "right_grade": {
+      "paired": 369,
+      "excluded": 0,
+      "agreed": 314,
+      "disagreed": 55,
+      "agreement_percent": 85.09485094850949,
+      "cohens_kappa": 0.7030159357302779,
+      "A_counts": {
+        "aligned": 171,
+        "deviated": 198
+      },
+      "B_counts": {
+        "aligned": 194,
+        "deviated": 175
+      },
+      "confusion_matrix": {
+        "aligned": {
+          "aligned": 155,
+          "borderline": 0,
+          "deviated": 16,
+          "unassessable": 0
+        },
+        "borderline": {
+          "aligned": 0,
+          "borderline": 0,
+          "deviated": 0,
+          "unassessable": 0
+        },
+        "deviated": {
+          "aligned": 39,
+          "borderline": 0,
+          "deviated": 159,
+          "unassessable": 0
+        },
+        "unassessable": {
+          "aligned": 0,
+          "borderline": 0,
+          "deviated": 0,
+          "unassessable": 0
+        }
+      }
+    },
+    "target": {
+      "paired": 369,
+      "excluded": 0,
+      "agreed": 295,
+      "disagreed": 74,
+      "agreement_percent": 79.94579945799458,
+      "cohens_kappa": 0.5261678350801694,
+      "A_counts": {
+        "good": 92,
+        "bad": 277
+      },
+      "B_counts": {
+        "bad": 241,
+        "good": 128
+      },
+      "confusion_matrix": {
+        "bad": {
+          "bad": 222,
+          "borderline": 0,
+          "good": 55,
+          "unassessable": 0
+        },
+        "borderline": {
+          "bad": 0,
+          "borderline": 0,
+          "good": 0,
+          "unassessable": 0
+        },
+        "good": {
+          "bad": 19,
+          "borderline": 0,
+          "good": 73,
+          "unassessable": 0
+        },
+        "unassessable": {
+          "bad": 0,
+          "borderline": 0,
+          "good": 0,
+          "unassessable": 0
+        }
+      }
+    },
+    "left_direction": {
+      "paired": 369,
+      "excluded": 0,
+      "agreed": 285,
+      "disagreed": 84,
+      "agreement_percent": 77.23577235772358,
+      "cohens_kappa": 0.5681685196021065,
+      "A_counts": {
+        "none": 136,
+        "valgus": 22,
+        "varus": 211
+      },
+      "B_counts": {
+        "varus": 203,
+        "none": 157,
+        "valgus": 9
+      },
+      "confusion_matrix": {
+        "none": {
+          "none": 105,
+          "valgus": 0,
+          "varus": 31
+        },
+        "valgus": {
+          "none": 12,
+          "valgus": 9,
+          "varus": 1
+        },
+        "varus": {
+          "none": 40,
+          "valgus": 0,
+          "varus": 171
+        }
+      }
+    },
+    "right_direction": {
+      "paired": 369,
+      "excluded": 0,
+      "agreed": 312,
+      "disagreed": 57,
+      "agreement_percent": 84.55284552845528,
+      "cohens_kappa": 0.7224941617299752,
+      "A_counts": {
+        "none": 171,
+        "valgus": 28,
+        "varus": 170
+      },
+      "B_counts": {
+        "none": 194,
+        "varus": 157,
+        "valgus": 18
+      },
+      "confusion_matrix": {
+        "none": {
+          "none": 155,
+          "valgus": 0,
+          "varus": 16
+        },
+        "valgus": {
+          "none": 10,
+          "valgus": 17,
+          "varus": 1
+        },
+        "varus": {
+          "none": 29,
+          "valgus": 1,
+          "varus": 140
+        }
+      }
+    },
+    "binary_target": {
+      "paired": 369,
+      "excluded": 0,
+      "agreed": 295,
+      "disagreed": 74,
+      "agreement_percent": 79.94579945799458,
+      "cohens_kappa": 0.5261678350801694,
+      "A_counts": {
+        "good": 92,
+        "bad": 277
+      },
+      "B_counts": {
+        "bad": 241,
+        "good": 128
+      },
+      "confusion_matrix": {
+        "bad": {
+          "bad": 222,
+          "good": 55
+        },
+        "good": {
+          "bad": 19,
+          "good": 73
+        }
+      }
+    }
+  },
+  "by_source": {
+    "mendeley_bwsl_v1": {
+      "left_grade": {
+        "paired": 282,
+        "excluded": 0,
+        "agreed": 216,
+        "disagreed": 66,
+        "agreement_percent": 76.59574468085107,
+        "cohens_kappa": 0.5129278760598764,
+        "A_counts": {
+          "aligned": 110,
+          "deviated": 172
+        },
+        "B_counts": {
+          "deviated": 166,
+          "aligned": 116
+        },
+        "confusion_matrix": {
+          "aligned": {
+            "aligned": 80,
+            "borderline": 0,
+            "deviated": 30,
+            "unassessable": 0
+          },
+          "borderline": {
+            "aligned": 0,
+            "borderline": 0,
+            "deviated": 0,
+            "unassessable": 0
+          },
+          "deviated": {
+            "aligned": 36,
+            "borderline": 0,
+            "deviated": 136,
+            "unassessable": 0
+          },
+          "unassessable": {
+            "aligned": 0,
+            "borderline": 0,
+            "deviated": 0,
+            "unassessable": 0
+          }
+        }
+      },
+      "right_grade": {
+        "paired": 282,
+        "excluded": 0,
+        "agreed": 240,
+        "disagreed": 42,
+        "agreement_percent": 85.1063829787234,
+        "cohens_kappa": 0.6952606391190244,
+        "A_counts": {
+          "aligned": 109,
+          "deviated": 173
+        },
+        "B_counts": {
+          "aligned": 127,
+          "deviated": 155
+        },
+        "confusion_matrix": {
+          "aligned": {
+            "aligned": 97,
+            "borderline": 0,
+            "deviated": 12,
+            "unassessable": 0
+          },
+          "borderline": {
+            "aligned": 0,
+            "borderline": 0,
+            "deviated": 0,
+            "unassessable": 0
+          },
+          "deviated": {
+            "aligned": 30,
+            "borderline": 0,
+            "deviated": 143,
+            "unassessable": 0
+          },
+          "unassessable": {
+            "aligned": 0,
+            "borderline": 0,
+            "deviated": 0,
+            "unassessable": 0
+          }
+        }
+      },
+      "target": {
+        "paired": 282,
+        "excluded": 0,
+        "agreed": 226,
+        "disagreed": 56,
+        "agreement_percent": 80.1418439716312,
+        "cohens_kappa": 0.5307262569832403,
+        "A_counts": {
+          "good": 76,
+          "bad": 206
+        },
+        "B_counts": {
+          "bad": 188,
+          "good": 94
+        },
+        "confusion_matrix": {
+          "bad": {
+            "bad": 169,
+            "borderline": 0,
+            "good": 37,
+            "unassessable": 0
+          },
+          "borderline": {
+            "bad": 0,
+            "borderline": 0,
+            "good": 0,
+            "unassessable": 0
+          },
+          "good": {
+            "bad": 19,
+            "borderline": 0,
+            "good": 57,
+            "unassessable": 0
+          },
+          "unassessable": {
+            "bad": 0,
+            "borderline": 0,
+            "good": 0,
+            "unassessable": 0
+          }
+        }
+      },
+      "left_direction": {
+        "paired": 282,
+        "excluded": 0,
+        "agreed": 215,
+        "disagreed": 67,
+        "agreement_percent": 76.24113475177305,
+        "cohens_kappa": 0.5607680862934723,
+        "A_counts": {
+          "none": 110,
+          "valgus": 22,
+          "varus": 150
+        },
+        "B_counts": {
+          "varus": 157,
+          "none": 116,
+          "valgus": 9
+        },
+        "confusion_matrix": {
+          "none": {
+            "none": 80,
+            "valgus": 0,
+            "varus": 30
+          },
+          "valgus": {
+            "none": 12,
+            "valgus": 9,
+            "varus": 1
+          },
+          "varus": {
+            "none": 24,
+            "valgus": 0,
+            "varus": 126
+          }
+        }
+      },
+      "right_direction": {
+        "paired": 282,
+        "excluded": 0,
+        "agreed": 239,
+        "disagreed": 43,
+        "agreement_percent": 84.7517730496454,
+        "cohens_kappa": 0.7163641467065867,
+        "A_counts": {
+          "none": 109,
+          "valgus": 18,
+          "varus": 155
+        },
+        "B_counts": {
+          "none": 127,
+          "varus": 147,
+          "valgus": 8
+        },
+        "confusion_matrix": {
+          "none": {
+            "none": 97,
+            "valgus": 0,
+            "varus": 12
+          },
+          "valgus": {
+            "none": 9,
+            "valgus": 8,
+            "varus": 1
+          },
+          "varus": {
+            "none": 21,
+            "valgus": 0,
+            "varus": 134
+          }
+        }
+      }
+    },
+    "zenodo": {
+      "left_grade": {
+        "paired": 87,
+        "excluded": 0,
+        "agreed": 70,
+        "disagreed": 17,
+        "agreement_percent": 80.45977011494253,
+        "cohens_kappa": 0.5999459020827699,
+        "A_counts": {
+          "deviated": 61,
+          "aligned": 26
+        },
+        "B_counts": {
+          "deviated": 46,
+          "aligned": 41
+        },
+        "confusion_matrix": {
+          "aligned": {
+            "aligned": 25,
+            "borderline": 0,
+            "deviated": 1,
+            "unassessable": 0
+          },
+          "borderline": {
+            "aligned": 0,
+            "borderline": 0,
+            "deviated": 0,
+            "unassessable": 0
+          },
+          "deviated": {
+            "aligned": 16,
+            "borderline": 0,
+            "deviated": 45,
+            "unassessable": 0
+          },
+          "unassessable": {
+            "aligned": 0,
+            "borderline": 0,
+            "deviated": 0,
+            "unassessable": 0
+          }
+        }
+      },
+      "right_grade": {
+        "paired": 87,
+        "excluded": 0,
+        "agreed": 74,
+        "disagreed": 13,
+        "agreement_percent": 85.05747126436782,
+        "cohens_kappa": 0.6120068610634647,
+        "A_counts": {
+          "deviated": 25,
+          "aligned": 62
+        },
+        "B_counts": {
+          "deviated": 20,
+          "aligned": 67
+        },
+        "confusion_matrix": {
+          "aligned": {
+            "aligned": 58,
+            "borderline": 0,
+            "deviated": 4,
+            "unassessable": 0
+          },
+          "borderline": {
+            "aligned": 0,
+            "borderline": 0,
+            "deviated": 0,
+            "unassessable": 0
+          },
+          "deviated": {
+            "aligned": 9,
+            "borderline": 0,
+            "deviated": 16,
+            "unassessable": 0
+          },
+          "unassessable": {
+            "aligned": 0,
+            "borderline": 0,
+            "deviated": 0,
+            "unassessable": 0
+          }
+        }
+      },
+      "target": {
+        "paired": 87,
+        "excluded": 0,
+        "agreed": 69,
+        "disagreed": 18,
+        "agreement_percent": 79.3103448275862,
+        "cohens_kappa": 0.5199264255058247,
+        "A_counts": {
+          "bad": 71,
+          "good": 16
+        },
+        "B_counts": {
+          "bad": 53,
+          "good": 34
+        },
+        "confusion_matrix": {
+          "bad": {
+            "bad": 53,
+            "borderline": 0,
+            "good": 18,
+            "unassessable": 0
+          },
+          "borderline": {
+            "bad": 0,
+            "borderline": 0,
+            "good": 0,
+            "unassessable": 0
+          },
+          "good": {
+            "bad": 0,
+            "borderline": 0,
+            "good": 16,
+            "unassessable": 0
+          },
+          "unassessable": {
+            "bad": 0,
+            "borderline": 0,
+            "good": 0,
+            "unassessable": 0
+          }
+        }
+      },
+      "left_direction": {
+        "paired": 87,
+        "excluded": 0,
+        "agreed": 70,
+        "disagreed": 17,
+        "agreement_percent": 80.45977011494253,
+        "cohens_kappa": 0.5999459020827699,
+        "A_counts": {
+          "varus": 61,
+          "none": 26
+        },
+        "B_counts": {
+          "varus": 46,
+          "none": 41
+        },
+        "confusion_matrix": {
+          "none": {
+            "none": 25,
+            "valgus": 0,
+            "varus": 1
+          },
+          "valgus": {
+            "none": 0,
+            "valgus": 0,
+            "varus": 0
+          },
+          "varus": {
+            "none": 16,
+            "valgus": 0,
+            "varus": 45
+          }
+        }
+      },
+      "right_direction": {
+        "paired": 87,
+        "excluded": 0,
+        "agreed": 73,
+        "disagreed": 14,
+        "agreement_percent": 83.9080459770115,
+        "cohens_kappa": 0.6151658767772511,
+        "A_counts": {
+          "varus": 15,
+          "none": 62,
+          "valgus": 10
+        },
+        "B_counts": {
+          "varus": 10,
+          "none": 67,
+          "valgus": 10
+        },
+        "confusion_matrix": {
+          "none": {
+            "none": 58,
+            "valgus": 0,
+            "varus": 4
+          },
+          "valgus": {
+            "none": 1,
+            "valgus": 9,
+            "varus": 0
+          },
+          "varus": {
+            "none": 8,
+            "valgus": 1,
+            "varus": 6
+          }
+        }
+      }
+    }
+  },
+  "review_rows": 119,
+  "overall_target_disagreement_rows": 74
+}

@@ -1,0 +1,2754 @@
+{
+  "status": "Validated file preview only; database not inspected or modified",
+  "dataset_id": 21,
+  "repetitions": 119,
+  "targets": {
+    "good": 34,
+    "bad": 85
+  },
+  "direction_policy": "Explicit expert overrides for five knee decisions; otherwise aligned=none or sole matching-grade direction from immutable original export.",
+  "date_note": "October 28, 2026 retained as confirmed; predates original November ratings.",
+  "input_sha256": {
+    "vectofit_backend\\debug_outputs\\annotation_comparison\\disagreements.csv": "48ca4897f0c474803273afa3cc5e1379a67543d3577b1b68539d84e50f33a065",
+    "vectofit_backend\\debug_outputs\\annotation_comparison\\adjudication_missing_directions.csv": "03e138c0879387c9d9011b98e9c81a8d01c1b9e409df8ceccf981a83cc34a931"
+  },
+  "samples": [
+    {
+      "sample_id": 525,
+      "dataset_video_id": 61,
+      "rep_assessment_id": 700,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 502,
+        "B": 865
+      }
+    },
+    {
+      "sample_id": 526,
+      "dataset_video_id": 61,
+      "rep_assessment_id": 701,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 464,
+        "B": 866
+      }
+    },
+    {
+      "sample_id": 532,
+      "dataset_video_id": 61,
+      "rep_assessment_id": 707,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "valgus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 471,
+        "B": 872
+      }
+    },
+    {
+      "sample_id": 533,
+      "dataset_video_id": 61,
+      "rep_assessment_id": 708,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "valgus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 472,
+        "B": 873
+      }
+    },
+    {
+      "sample_id": 548,
+      "dataset_video_id": 63,
+      "rep_assessment_id": 723,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 487,
+        "B": 888
+      }
+    },
+    {
+      "sample_id": 553,
+      "dataset_video_id": 63,
+      "rep_assessment_id": 728,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 519,
+        "B": 893
+      }
+    },
+    {
+      "sample_id": 554,
+      "dataset_video_id": 63,
+      "rep_assessment_id": 729,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 520,
+        "B": 894
+      }
+    },
+    {
+      "sample_id": 555,
+      "dataset_video_id": 63,
+      "rep_assessment_id": 730,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 521,
+        "B": 895
+      }
+    },
+    {
+      "sample_id": 556,
+      "dataset_video_id": 63,
+      "rep_assessment_id": 731,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 522,
+        "B": 896
+      }
+    },
+    {
+      "sample_id": 557,
+      "dataset_video_id": 63,
+      "rep_assessment_id": 732,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 523,
+        "B": 897
+      }
+    },
+    {
+      "sample_id": 558,
+      "dataset_video_id": 63,
+      "rep_assessment_id": 733,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 524,
+        "B": 898
+      }
+    },
+    {
+      "sample_id": 559,
+      "dataset_video_id": 63,
+      "rep_assessment_id": 734,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 525,
+        "B": 899
+      }
+    },
+    {
+      "sample_id": 560,
+      "dataset_video_id": 63,
+      "rep_assessment_id": 735,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 526,
+        "B": 900
+      }
+    },
+    {
+      "sample_id": 561,
+      "dataset_video_id": 63,
+      "rep_assessment_id": 736,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 527,
+        "B": 901
+      }
+    },
+    {
+      "sample_id": 565,
+      "dataset_video_id": 64,
+      "rep_assessment_id": 740,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 532,
+        "B": 905
+      }
+    },
+    {
+      "sample_id": 573,
+      "dataset_video_id": 64,
+      "rep_assessment_id": 748,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 540,
+        "B": 913
+      }
+    },
+    {
+      "sample_id": 574,
+      "dataset_video_id": 64,
+      "rep_assessment_id": 749,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 541,
+        "B": 914
+      }
+    },
+    {
+      "sample_id": 576,
+      "dataset_video_id": 65,
+      "rep_assessment_id": 751,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 543,
+        "B": 916
+      }
+    },
+    {
+      "sample_id": 579,
+      "dataset_video_id": 65,
+      "rep_assessment_id": 754,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 546,
+        "B": 919
+      }
+    },
+    {
+      "sample_id": 588,
+      "dataset_video_id": 66,
+      "rep_assessment_id": 763,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 555,
+        "B": 928
+      }
+    },
+    {
+      "sample_id": 591,
+      "dataset_video_id": 66,
+      "rep_assessment_id": 766,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "valgus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 558,
+        "B": 931
+      }
+    },
+    {
+      "sample_id": 594,
+      "dataset_video_id": 66,
+      "rep_assessment_id": 769,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 561,
+        "B": 934
+      }
+    },
+    {
+      "sample_id": 597,
+      "dataset_video_id": 66,
+      "rep_assessment_id": 772,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 564,
+        "B": 937
+      }
+    },
+    {
+      "sample_id": 600,
+      "dataset_video_id": 66,
+      "rep_assessment_id": 775,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 567,
+        "B": 940
+      }
+    },
+    {
+      "sample_id": 601,
+      "dataset_video_id": 66,
+      "rep_assessment_id": 776,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 568,
+        "B": 941
+      }
+    },
+    {
+      "sample_id": 608,
+      "dataset_video_id": 67,
+      "rep_assessment_id": 783,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 575,
+        "B": 948
+      }
+    },
+    {
+      "sample_id": 610,
+      "dataset_video_id": 67,
+      "rep_assessment_id": 785,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 577,
+        "B": 950
+      }
+    },
+    {
+      "sample_id": 614,
+      "dataset_video_id": 68,
+      "rep_assessment_id": 789,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 581,
+        "B": 954
+      }
+    },
+    {
+      "sample_id": 615,
+      "dataset_video_id": 68,
+      "rep_assessment_id": 790,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 582,
+        "B": 955
+      }
+    },
+    {
+      "sample_id": 622,
+      "dataset_video_id": 68,
+      "rep_assessment_id": 797,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 589,
+        "B": 962
+      }
+    },
+    {
+      "sample_id": 625,
+      "dataset_video_id": 69,
+      "rep_assessment_id": 800,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "valgus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 592,
+        "B": 965
+      }
+    },
+    {
+      "sample_id": 626,
+      "dataset_video_id": 69,
+      "rep_assessment_id": 801,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 593,
+        "B": 966
+      }
+    },
+    {
+      "sample_id": 627,
+      "dataset_video_id": 69,
+      "rep_assessment_id": 802,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 594,
+        "B": 967
+      }
+    },
+    {
+      "sample_id": 628,
+      "dataset_video_id": 69,
+      "rep_assessment_id": 803,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 595,
+        "B": 968
+      }
+    },
+    {
+      "sample_id": 630,
+      "dataset_video_id": 69,
+      "rep_assessment_id": 805,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 597,
+        "B": 970
+      }
+    },
+    {
+      "sample_id": 644,
+      "dataset_video_id": 71,
+      "rep_assessment_id": 819,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 611,
+        "B": 984
+      }
+    },
+    {
+      "sample_id": 646,
+      "dataset_video_id": 71,
+      "rep_assessment_id": 821,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 613,
+        "B": 986
+      }
+    },
+    {
+      "sample_id": 647,
+      "dataset_video_id": 71,
+      "rep_assessment_id": 822,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 614,
+        "B": 987
+      }
+    },
+    {
+      "sample_id": 649,
+      "dataset_video_id": 71,
+      "rep_assessment_id": 824,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "valgus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 616,
+        "B": 989
+      }
+    },
+    {
+      "sample_id": 650,
+      "dataset_video_id": 71,
+      "rep_assessment_id": 825,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 617,
+        "B": 990
+      }
+    },
+    {
+      "sample_id": 651,
+      "dataset_video_id": 71,
+      "rep_assessment_id": 826,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 618,
+        "B": 991
+      }
+    },
+    {
+      "sample_id": 653,
+      "dataset_video_id": 71,
+      "rep_assessment_id": 828,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 620,
+        "B": 993
+      }
+    },
+    {
+      "sample_id": 654,
+      "dataset_video_id": 71,
+      "rep_assessment_id": 829,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 621,
+        "B": 994
+      }
+    },
+    {
+      "sample_id": 655,
+      "dataset_video_id": 71,
+      "rep_assessment_id": 830,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 622,
+        "B": 995
+      }
+    },
+    {
+      "sample_id": 656,
+      "dataset_video_id": 71,
+      "rep_assessment_id": 831,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 623,
+        "B": 996
+      }
+    },
+    {
+      "sample_id": 657,
+      "dataset_video_id": 71,
+      "rep_assessment_id": 832,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 624,
+        "B": 997
+      }
+    },
+    {
+      "sample_id": 665,
+      "dataset_video_id": 72,
+      "rep_assessment_id": 840,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 626,
+        "B": 999
+      }
+    },
+    {
+      "sample_id": 666,
+      "dataset_video_id": 72,
+      "rep_assessment_id": 841,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 627,
+        "B": 1000
+      }
+    },
+    {
+      "sample_id": 667,
+      "dataset_video_id": 72,
+      "rep_assessment_id": 842,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 628,
+        "B": 1001
+      }
+    },
+    {
+      "sample_id": 668,
+      "dataset_video_id": 72,
+      "rep_assessment_id": 843,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 629,
+        "B": 1002
+      }
+    },
+    {
+      "sample_id": 669,
+      "dataset_video_id": 72,
+      "rep_assessment_id": 844,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 630,
+        "B": 1003
+      }
+    },
+    {
+      "sample_id": 670,
+      "dataset_video_id": 72,
+      "rep_assessment_id": 845,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 631,
+        "B": 1004
+      }
+    },
+    {
+      "sample_id": 658,
+      "dataset_video_id": 73,
+      "rep_assessment_id": 833,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 632,
+        "B": 1005
+      }
+    },
+    {
+      "sample_id": 659,
+      "dataset_video_id": 73,
+      "rep_assessment_id": 834,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 633,
+        "B": 1006
+      }
+    },
+    {
+      "sample_id": 661,
+      "dataset_video_id": 73,
+      "rep_assessment_id": 836,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 635,
+        "B": 1008
+      }
+    },
+    {
+      "sample_id": 663,
+      "dataset_video_id": 73,
+      "rep_assessment_id": 838,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 637,
+        "B": 1010
+      }
+    },
+    {
+      "sample_id": 704,
+      "dataset_video_id": 76,
+      "rep_assessment_id": 879,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 660,
+        "B": 1033
+      }
+    },
+    {
+      "sample_id": 705,
+      "dataset_video_id": 76,
+      "rep_assessment_id": 880,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 661,
+        "B": 1034
+      }
+    },
+    {
+      "sample_id": 708,
+      "dataset_video_id": 76,
+      "rep_assessment_id": 883,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 664,
+        "B": 1037
+      }
+    },
+    {
+      "sample_id": 711,
+      "dataset_video_id": 76,
+      "rep_assessment_id": 886,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 667,
+        "B": 1040
+      }
+    },
+    {
+      "sample_id": 713,
+      "dataset_video_id": 76,
+      "rep_assessment_id": 888,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 669,
+        "B": 1042
+      }
+    },
+    {
+      "sample_id": 715,
+      "dataset_video_id": 76,
+      "rep_assessment_id": 890,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 671,
+        "B": 1044
+      }
+    },
+    {
+      "sample_id": 694,
+      "dataset_video_id": 77,
+      "rep_assessment_id": 869,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 673,
+        "B": 1046
+      }
+    },
+    {
+      "sample_id": 695,
+      "dataset_video_id": 77,
+      "rep_assessment_id": 870,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 674,
+        "B": 1047
+      }
+    },
+    {
+      "sample_id": 696,
+      "dataset_video_id": 77,
+      "rep_assessment_id": 871,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 675,
+        "B": 1048
+      }
+    },
+    {
+      "sample_id": 701,
+      "dataset_video_id": 77,
+      "rep_assessment_id": 876,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 680,
+        "B": 1053
+      }
+    },
+    {
+      "sample_id": 702,
+      "dataset_video_id": 77,
+      "rep_assessment_id": 877,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 681,
+        "B": 1054
+      }
+    },
+    {
+      "sample_id": 703,
+      "dataset_video_id": 77,
+      "rep_assessment_id": 878,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 682,
+        "B": 1055
+      }
+    },
+    {
+      "sample_id": 719,
+      "dataset_video_id": 78,
+      "rep_assessment_id": 894,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 686,
+        "B": 1059
+      }
+    },
+    {
+      "sample_id": 720,
+      "dataset_video_id": 78,
+      "rep_assessment_id": 895,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 687,
+        "B": 1060
+      }
+    },
+    {
+      "sample_id": 722,
+      "dataset_video_id": 78,
+      "rep_assessment_id": 897,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 689,
+        "B": 1062
+      }
+    },
+    {
+      "sample_id": 723,
+      "dataset_video_id": 78,
+      "rep_assessment_id": 898,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 690,
+        "B": 1063
+      }
+    },
+    {
+      "sample_id": 724,
+      "dataset_video_id": 78,
+      "rep_assessment_id": 899,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 691,
+        "B": 1064
+      }
+    },
+    {
+      "sample_id": 725,
+      "dataset_video_id": 78,
+      "rep_assessment_id": 900,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 692,
+        "B": 1065
+      }
+    },
+    {
+      "sample_id": 726,
+      "dataset_video_id": 78,
+      "rep_assessment_id": 901,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 693,
+        "B": 1066
+      }
+    },
+    {
+      "sample_id": 728,
+      "dataset_video_id": 78,
+      "rep_assessment_id": 903,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 695,
+        "B": 1068
+      }
+    },
+    {
+      "sample_id": 744,
+      "dataset_video_id": 80,
+      "rep_assessment_id": 919,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 712,
+        "B": 1084
+      }
+    },
+    {
+      "sample_id": 746,
+      "dataset_video_id": 80,
+      "rep_assessment_id": 921,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 714,
+        "B": 1086
+      }
+    },
+    {
+      "sample_id": 747,
+      "dataset_video_id": 80,
+      "rep_assessment_id": 922,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 716,
+        "B": 1087
+      }
+    },
+    {
+      "sample_id": 754,
+      "dataset_video_id": 80,
+      "rep_assessment_id": 929,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 723,
+        "B": 1094
+      }
+    },
+    {
+      "sample_id": 768,
+      "dataset_video_id": 82,
+      "rep_assessment_id": 943,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 737,
+        "B": 1108
+      }
+    },
+    {
+      "sample_id": 772,
+      "dataset_video_id": 83,
+      "rep_assessment_id": 947,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 741,
+        "B": 1112
+      }
+    },
+    {
+      "sample_id": 775,
+      "dataset_video_id": 83,
+      "rep_assessment_id": 950,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 744,
+        "B": 1115
+      }
+    },
+    {
+      "sample_id": 798,
+      "dataset_video_id": 85,
+      "rep_assessment_id": 973,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 767,
+        "B": 1138
+      }
+    },
+    {
+      "sample_id": 800,
+      "dataset_video_id": 85,
+      "rep_assessment_id": 975,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 769,
+        "B": 1140
+      }
+    },
+    {
+      "sample_id": 801,
+      "dataset_video_id": 85,
+      "rep_assessment_id": 976,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 770,
+        "B": 1141
+      }
+    },
+    {
+      "sample_id": 802,
+      "dataset_video_id": 85,
+      "rep_assessment_id": 977,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 771,
+        "B": 1142
+      }
+    },
+    {
+      "sample_id": 803,
+      "dataset_video_id": 85,
+      "rep_assessment_id": 978,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 772,
+        "B": 1143
+      }
+    },
+    {
+      "sample_id": 804,
+      "dataset_video_id": 85,
+      "rep_assessment_id": 979,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 773,
+        "B": 1144
+      }
+    },
+    {
+      "sample_id": 805,
+      "dataset_video_id": 85,
+      "rep_assessment_id": 980,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 774,
+        "B": 1145
+      }
+    },
+    {
+      "sample_id": 808,
+      "dataset_video_id": 86,
+      "rep_assessment_id": 983,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 777,
+        "B": 1148
+      }
+    },
+    {
+      "sample_id": 809,
+      "dataset_video_id": 86,
+      "rep_assessment_id": 984,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 778,
+        "B": 1149
+      }
+    },
+    {
+      "sample_id": 815,
+      "dataset_video_id": 88,
+      "rep_assessment_id": 990,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 785,
+        "B": 1155
+      }
+    },
+    {
+      "sample_id": 840,
+      "dataset_video_id": 93,
+      "rep_assessment_id": 1015,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 810,
+        "B": 1180
+      }
+    },
+    {
+      "sample_id": 843,
+      "dataset_video_id": 94,
+      "rep_assessment_id": 1018,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "valgus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 813,
+        "B": 1183
+      }
+    },
+    {
+      "sample_id": 844,
+      "dataset_video_id": 94,
+      "rep_assessment_id": 1019,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "valgus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 814,
+        "B": 1184
+      }
+    },
+    {
+      "sample_id": 845,
+      "dataset_video_id": 94,
+      "rep_assessment_id": 1020,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 815,
+        "B": 1185
+      }
+    },
+    {
+      "sample_id": 847,
+      "dataset_video_id": 95,
+      "rep_assessment_id": 1022,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 817,
+        "B": 1187
+      }
+    },
+    {
+      "sample_id": 848,
+      "dataset_video_id": 95,
+      "rep_assessment_id": 1023,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 818,
+        "B": 1188
+      }
+    },
+    {
+      "sample_id": 849,
+      "dataset_video_id": 96,
+      "rep_assessment_id": 1024,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 819,
+        "B": 1189
+      }
+    },
+    {
+      "sample_id": 850,
+      "dataset_video_id": 96,
+      "rep_assessment_id": 1025,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 820,
+        "B": 1190
+      }
+    },
+    {
+      "sample_id": 855,
+      "dataset_video_id": 97,
+      "rep_assessment_id": 1030,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 825,
+        "B": 1195
+      }
+    },
+    {
+      "sample_id": 857,
+      "dataset_video_id": 97,
+      "rep_assessment_id": 1032,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 827,
+        "B": 1197
+      }
+    },
+    {
+      "sample_id": 858,
+      "dataset_video_id": 98,
+      "rep_assessment_id": 1033,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 828,
+        "B": 1198
+      }
+    },
+    {
+      "sample_id": 859,
+      "dataset_video_id": 98,
+      "rep_assessment_id": 1034,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 829,
+        "B": 1199
+      }
+    },
+    {
+      "sample_id": 861,
+      "dataset_video_id": 98,
+      "rep_assessment_id": 1036,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 831,
+        "B": 1201
+      }
+    },
+    {
+      "sample_id": 862,
+      "dataset_video_id": 98,
+      "rep_assessment_id": 1037,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 832,
+        "B": 1202
+      }
+    },
+    {
+      "sample_id": 863,
+      "dataset_video_id": 99,
+      "rep_assessment_id": 1038,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 833,
+        "B": 1203
+      }
+    },
+    {
+      "sample_id": 864,
+      "dataset_video_id": 99,
+      "rep_assessment_id": 1039,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 834,
+        "B": 1204
+      }
+    },
+    {
+      "sample_id": 867,
+      "dataset_video_id": 99,
+      "rep_assessment_id": 1042,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 837,
+        "B": 1207
+      }
+    },
+    {
+      "sample_id": 870,
+      "dataset_video_id": 100,
+      "rep_assessment_id": 1045,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 840,
+        "B": 1210
+      }
+    },
+    {
+      "sample_id": 871,
+      "dataset_video_id": 100,
+      "rep_assessment_id": 1046,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 841,
+        "B": 1211
+      }
+    },
+    {
+      "sample_id": 872,
+      "dataset_video_id": 100,
+      "rep_assessment_id": 1047,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 842,
+        "B": 1212
+      }
+    },
+    {
+      "sample_id": 878,
+      "dataset_video_id": 102,
+      "rep_assessment_id": 1053,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "valgus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 849,
+        "B": 1218
+      }
+    },
+    {
+      "sample_id": 881,
+      "dataset_video_id": 102,
+      "rep_assessment_id": 1056,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 852,
+        "B": 1221
+      }
+    },
+    {
+      "sample_id": 882,
+      "dataset_video_id": 103,
+      "rep_assessment_id": 1057,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "aligned",
+          "direction": "none"
+        },
+        "right": {
+          "grade": "aligned",
+          "direction": "none"
+        }
+      },
+      "target": "good",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 853,
+        "B": 1222
+      }
+    },
+    {
+      "sample_id": 889,
+      "dataset_video_id": 104,
+      "rep_assessment_id": 1064,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "varus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 860,
+        "B": 1229
+      }
+    },
+    {
+      "sample_id": 892,
+      "dataset_video_id": 105,
+      "rep_assessment_id": 1067,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "valgus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 863,
+        "B": 1232
+      }
+    },
+    {
+      "sample_id": 893,
+      "dataset_video_id": 105,
+      "rep_assessment_id": 1068,
+      "annotation": {
+        "notes": "",
+        "left": {
+          "grade": "deviated",
+          "direction": "varus"
+        },
+        "right": {
+          "grade": "deviated",
+          "direction": "valgus"
+        }
+      },
+      "target": "bad",
+      "adjudicator": "EXP",
+      "decision_date_as_entered": "10/28/2026",
+      "original_record_ids": {
+        "A": 864,
+        "B": 1233
+      }
+    }
+  ]
+}

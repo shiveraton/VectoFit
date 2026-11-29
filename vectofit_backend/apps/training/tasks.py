@@ -6,10 +6,26 @@ from .services.run_training_job import run_training_job
 
 @shared_task(bind=True, autoretry_for=(), max_retries=0)
 def run_training_job_task(self, job_id, **kwargs):
+    import logging
+
+    from django.utils import timezone
+
+    claimed = TrainingJob.objects.filter(pk=job_id, status=TrainingJob.Status.PENDING).update(
+        status=TrainingJob.Status.RUNNING, started_at=timezone.now(), error_message=""
+    )
+    if not claimed:
+        return TrainingJob.objects.get(pk=job_id).status
     job = TrainingJob.objects.get(pk=job_id)
-    if job.status in {TrainingJob.Status.COMPLETED, TrainingJob.Status.FAILED}:
-        return job.status
-    run_training_job(job, **kwargs)
+    try:
+        run_training_job(job)
+    except Exception as exc:
+        logging.getLogger(__name__).exception("Training failed for job=%s", job_id)
+        TrainingJob.objects.filter(pk=job_id, status=TrainingJob.Status.RUNNING).update(
+            status=TrainingJob.Status.FAILED,
+            error_message=str(exc),
+            completed_at=timezone.now(),
+        )
+        raise
     return job.status
 
 

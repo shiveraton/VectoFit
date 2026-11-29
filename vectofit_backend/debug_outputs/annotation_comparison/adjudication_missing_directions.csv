@@ -1,0 +1,6 @@
+sample_id,video_id,rep_number,side,A_grade,A_direction,B_grade,B_direction,final_grade,final_direction
+548,mdy_P02_front_v1,4,left,deviated,valgus,deviated,varus,deviated,varus
+548,mdy_P02_front_v1,4,right,deviated,valgus,deviated,varus,deviated,varus
+695,mdy_P09_front_v2,3,left,deviated,none,aligned,none,deviated,varus
+696,mdy_P09_front_v2,4,left,deviated,none,aligned,none,deviated,varus
+878,zen_P17_front,1,right,deviated,varus,deviated,valgus,deviated,valgus
