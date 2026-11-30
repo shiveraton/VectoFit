@@ -1,0 +1,89 @@
+Knee-alignment training label policy
+
+Current primary annotator: jaymorales.
+KNEE_TRAINING_ANNOTATOR_USERNAME selects the training annotator by account name.
+The default is jaymorales. Set the variable on both Django and Celery workers.
+Restart both processes after changing this setting or deploying this change.
+
+Training and training readiness use only that annotator's latest stored rating.
+Missing, cleared, invalid, borderline, and unassessable targets are excluded.
+There is no fallback to another annotator or an expert adjudication.
+Clinical adjudication records, original ratings, and agreement calculations remain available.
+
+New training requests pin the annotator's database identity in the job manifest.
+The worker keeps that identity if the configured default changes while queued.
+Completed manifests include the exact selected ratings, sample targets, feature values,
+participant partitions, label source, and a SHA-256 integrity hash.
+
+An explicitly empty KNEE_TRAINING_ANNOTATOR_USERNAME restores the previous
+consensus/adjudication training policy. This is not an automatic fallback.
+
+The experimental 80.8% result used the geometry pipeline and was evaluated
+against jaymorales labels. The XGBoost mode uses fppa_v2; changing its label source does not transfer
+the geometry result to that model. Geometry with nested selection is now a
+separate training mode using the knee_geometry_v1 schema.
+
+Synthetic-data experiment
+
+The jay_synthetic_augmentation output folder contains 365 real geometry rows
+and 365 left/right-mirrored variants, representing the same 35 participants.
+Synthetic rows retain their source sample and participant IDs and are explicitly
+marked as inferred labels, not new human annotations.
+The benchmark partitions real participants first, then creates variants only
+inside training folds. Validation and test cases remain real and unchanged.
+This first recipe averaged 80.7% against Jay's labels versus 80.8% without
+augmentation. It is not enabled in regular training.
+Methodology: https://imbalanced-learn.org/stable/common_pitfalls.html
+
+Geometry mode
+
+The admin defaults to geometry_auto with grouped_k_fold. Legacy XGBoost remains
+available. Geometry uses three candidate profiles (30 geometry, 47 combined,
+20 symmetric columns), the original 12 model configurations, and thresholds
+0.25 through 0.75 in steps of 0.05. Inner selection uses three label-independent
+GroupKFold partitions. Eligibility prioritizes accuracy only when balanced
+accuracy is at least 0.65 and each class recall is at least 0.50; otherwise it
+falls back to balanced accuracy. These guards guide selection, not activation.
+
+Grouped geometry evaluation uses five StratifiedGroupKFold outer folds per seed
+42, 142 and 242. Outer folds are generated from the current selected rater's
+labels; historical comparison folds were frozen from the adjudicated control,
+so this is the same training procedure with new outer partitions, not an exact
+replay of the historical 80.8% result. All 15 folds are reported. Accuracy is
+the mean over repeated test predictions. The confusion matrix counts 3 times
+the eligible repetition count. Repeats reuse people and are not independent
+validation. Holdout and LOPO use the same inner training-only selection without
+outer repeats. All preprocessing is fit inside the respective training fold.
+
+After evaluation, a final profile/model/threshold is selected using inner CV
+on all eligible training participants and then fitted on all eligible rows.
+Its settings may differ from the outer fold models. The final fitted model's
+training accuracy is never substituted for the outer evaluation metrics.
+
+Each geometry job saves selections, trials, participant partitions and the
+final threshold in its manifest/metrics. The fitted preprocessing and model
+are saved together in a signed .vfg artifact and registered inactive. Existing
+models are not activated or replaced. Geometry artifacts are verified using
+Django's signing key before deserialization; preserve the signing key (or its
+SECRET_KEY_FALLBACKS) when deploying saved artifacts. Use matching library
+versions for training and serving. SVM outputs are transformed decision scores,
+not calibrated probabilities; other model probabilities are also uncalibrated.
+
+The shared extractor is used for training, assessment inference and inference
+simulations. Missing geometry is represented as null and imputed from the
+training fold only. FPPA extraction must still be valid. Old prepared video
+simulations have no geometry features and must be processed again for geometry
+models. No synthetic augmentation is enabled.
+
+Apply migrations and restart Django and every Celery worker after deployment.
+
+Integrated run: job 46, registry model 14
+365 eligible reps, 35 participants, Jay's original labels only.
+Repeated outer accuracy: 79.18%, 80.55%, 82.47%; mean 80.73%.
+Mean balanced accuracy: 71.14%.
+Final selection: symmetric profile, unweighted XGBoost depth 2, 100 trees,
+learning rate 0.1, threshold 0.45. Saved model is inactive and passes readiness.
+The original manifest hash was reproduced from source; eight signed-zero
+values were normalized to survive PostgreSQL JSON storage. The repair report
+records both hashes and the verified source comparison. Future manifests
+normalize signed zero before hashing.

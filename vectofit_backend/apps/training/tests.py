@@ -11,8 +11,8 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from rest_framework.test import APITestCase
 
-from apps.analytics.services.features import FEATURE_ORDER, FEATURE_SCHEMA_VERSION
-from apps.analytics.services.features import FeatureExtractionError
+from apps.analytics.services.schemav1.features import FEATURE_ORDER, FEATURE_SCHEMA_VERSION
+from apps.analytics.services.schemav1.features import FeatureExtractionError
 from apps.analytics.services.fppa import M1_FEATURES
 from apps.assessments.models import AssessmentSession, RepAssessment
 from apps.datasets.models import (
@@ -236,6 +236,7 @@ class CorePipelineTests(TestCase):
         self.assertEqual(len(result["per_participant"]), 4)
 
 
+@override_settings(KNEE_TRAINING_ANNOTATOR_USERNAME="")
 class DBAndAPITests(APITestCase):
     @classmethod
     def setUpTestData(cls):

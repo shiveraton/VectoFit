@@ -6,9 +6,6 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.analytics.services.fppa import (
-    FEATURE_SCHEMA_VERSION as FPPA_SCHEMA_VERSION,
-)
-from apps.analytics.services.fppa import (
     evaluate_fppa,
     extract_fppa_features,
 )
@@ -16,7 +13,7 @@ from apps.analytics.services.schemav1.features import FeatureExtractionError
 from apps.analytics.services.session_report import build_session_report
 from apps.training.services.model_inference import (
     ModelInferenceError,
-    predict_with_active_model,
+    predict_repetition_with_active_model,
 )
 
 from ..models import AssessmentSession, RepAssessment
@@ -33,6 +30,7 @@ def _scale_factor_for_session(session):
 
     return session.body_profile.scale_factor or None
 
+
 def _prepare_assessments(
     session: AssessmentSession,
     repetition_entries: list[dict[str, Any]],
@@ -46,15 +44,27 @@ def _prepare_assessments(
     ):
         entries = rep_entry["entries"]
         frame_width = next(
-            (int(entry["source_width"]) for entry in entries if entry.get("source_width")),
+            (
+                int(entry["source_width"])
+                for entry in entries
+                if entry.get("source_width")
+            ),
             1280,
         )
         frame_height = next(
-            (int(entry["source_height"]) for entry in entries if entry.get("source_height")),
+            (
+                int(entry["source_height"])
+                for entry in entries
+                if entry.get("source_height")
+            ),
             720,
         )
         native_fps = next(
-            (float(entry["native_fps"]) for entry in entries if entry.get("native_fps")),
+            (
+                float(entry["native_fps"])
+                for entry in entries
+                if entry.get("native_fps")
+            ),
             30.0,
         )
         analysis_result = {
@@ -135,11 +145,12 @@ def _prepare_assessments(
                                 },
                             }
                     analysis_result["classifications"] = classifications
-                    model_prediction = predict_with_active_model(
-                        features=fppa_features,
+                    model_prediction = predict_repetition_with_active_model(
+                        entries,
+                        frame_width=frame_width,
+                        frame_height=frame_height,
+                        native_fps=native_fps,
                         view_angle=session.view_angle,
-                        prediction_target="knee_alignment",
-                        feature_schema_version=FPPA_SCHEMA_VERSION,
                     )
             except (FeatureExtractionError, ValueError, TypeError) as exc:
                 model_prediction = {
@@ -174,6 +185,7 @@ def _prepare_assessments(
 
     return prepared_assessments
 
+
 def _save_assessments(
     session: AssessmentSession,
     prepared_assessments: list[dict[str, Any]],
@@ -199,6 +211,7 @@ def _save_assessments(
         len(prepared_assessments),
     )
 
+
 def _generate_session_report(
     session: AssessmentSession,
     thresholds: dict[str, Any],
@@ -214,6 +227,7 @@ def _generate_session_report(
             session.pk,
         )
         return None
+
 
 def process_assessment_session(session: AssessmentSession) -> None:
     session.status = AssessmentSession.Status.PROCESSING
@@ -241,9 +255,7 @@ def process_assessment_session(session: AssessmentSession) -> None:
         if not landmark_data:
             raise RuntimeError("No landmark frames were produced from the video.")
 
-        valid_pose_frames = sum(
-            bool(entry.get("landmarks")) for entry in landmark_data
-        )
+        valid_pose_frames = sum(bool(entry.get("landmarks")) for entry in landmark_data)
         logger.info(
             "[RepCount] session=%s extraction=%s sampled=%s valid_pose=%s "
             "valid_pct=%.1f fps=%s source_resolution=%sx%s",

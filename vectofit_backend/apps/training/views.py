@@ -12,7 +12,10 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from apps.analytics.services.feature_schemas import schema_for_target
+from apps.analytics.services.feature_schemas import (
+    schema_for_target,
+    schema_for_training,
+)
 from apps.datasets.models import Dataset
 from apps.training.services.model_card import build_model_card
 from apps.training.services.model_inference import (
@@ -71,7 +74,12 @@ class TrainingJobCreateView(APIView):
         )
 
         job = TrainingJob.objects.create(
-            feature_schema_version=schema_for_target(data["prediction_target"]).version,
+            training_manifest=(
+                {"label_source": data["label_source"]} if "label_source" in data else {}
+            ),
+            feature_schema_version=schema_for_training(
+                data["prediction_target"], data["algorithm"]
+            ).version,
             algorithm=data["algorithm"],
             view_angle=data["view_angle"],
             prediction_target=data["prediction_target"],

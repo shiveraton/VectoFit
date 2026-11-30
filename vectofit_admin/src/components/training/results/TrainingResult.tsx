@@ -172,13 +172,22 @@ export default function TrainingResult(input: {
             <>
               <p data-v-training-result="">
                 {
-                  " Evaluation: leave-one-participant-out (LOPO). Train / test participants per fold: "
+                  `Evaluation: ${job.split_strategy === "grouped_k_fold" ? "Grouped 5-Fold" : job.split_strategy === "holdout" ? "Holdout by participant" : "Leave-one-participant-out (LOPO)"}. Train / test participants in the first fold: `
                 }
                 {display(job.metrics?.train_participant_count ?? "--")}
                 {" / "}
                 {display(job.metrics?.test_participant_count ?? "--")}
                 {". "}
               </p>
+              {job.metrics?.pipeline === "geometry_nested_v1" && (
+                <p data-v-training-result="">
+                  Geometry with training-only model and threshold selection. {display(job.metrics?.evaluation_repeats)} repeat(s), {display(job.metrics?.fold_count)} total outer folds.
+                  The confusion matrix counts every test prediction across repeats; participants are reused.
+                  Final model: {display((job.metrics?.final_selection as { config?: { kind?: string } })?.config?.kind)}.
+                  Decision threshold: {display((job.metrics?.final_selection as { threshold?: number })?.threshold)}.
+                  Scores are uncalibrated.
+                </p>
+              )}
               <div data-v-training-result="" className={cx("metrics-grid")}>
                 <TrainingMetricInfo
                   data-v-training-result=""

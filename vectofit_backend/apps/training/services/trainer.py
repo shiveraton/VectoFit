@@ -13,7 +13,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
-from sklearn.model_selection import GroupShuffleSplit
+from sklearn.model_selection import GroupKFold, GroupShuffleSplit
 from xgboost import DMatrix, XGBClassifier, train
 
 from ..config import (
@@ -54,6 +54,17 @@ def scale_pos_weight(labels):
 
 
 def make_folds(split_strategy, groups, test_size, seed):
+    if split_strategy == TrainingJob.TrainingSplit.GROUPED_K_FOLD:
+        if len(set(groups)) < 5:
+            raise InsufficientDataError(
+                "Grouped 5-Fold needs at least five participants."
+            )
+        return [
+            (str(index), train, test)
+            for index, (train, test) in enumerate(
+                GroupKFold(n_splits=5).split(np.zeros(len(groups)), groups=groups), 1
+            )
+        ]
     if split_strategy == TrainingJob.TrainingSplit.HOLDOUT:
         splitter = GroupShuffleSplit(n_splits=1, test_size=test_size, random_state=seed)
         train, test = next(splitter.split(np.zeros(len(groups)), groups=groups))
@@ -231,8 +242,10 @@ def train_and_evaluate(
             for row in probabilities[test_idx]
         ],
     }
-    if split_strategy == TrainingJob.TrainingSplit.LOPO:
-        metrics.update(_lopo_metrics(y_true, y_hat, groups[test_idx], class_indices))
+    if split_strategy != TrainingJob.TrainingSplit.HOLDOUT:
+        metrics.update(
+            _cross_validation_metrics(y_true, y_hat, groups[test_idx], class_indices)
+        )
         for row, index in zip(metrics["oof_predictions"], test_idx):
             row["sample_id"] = sample_set.sample_ids[index]
     return {
@@ -266,7 +279,7 @@ def lopo_evaluate(sample_set, hyperparameters=None):
     return metrics
 
 
-def _lopo_metrics(labels, predictions, groups, class_indices):
+def _cross_validation_metrics(labels, predictions, groups, class_indices):
     per_participant = []
     for participant in sorted(set(groups)):
         indices = np.flatnonzero(groups == participant)
@@ -318,6 +331,10 @@ def _distribution(values, target_names):
 
 
 def serialize_model(model):
+    from .geometry_artifact import GeometryModel, serialize_geometry_model
+
+    if isinstance(model, GeometryModel):
+        return serialize_geometry_model(model)
     temp_path = None
     try:
         with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as temp_file:
@@ -331,6 +348,10 @@ def serialize_model(model):
 
 
 def load_model(artifact):
+    from .geometry_artifact import ARTIFACT_PREFIX, load_geometry_model
+
+    if artifact.startswith(ARTIFACT_PREFIX):
+        return load_geometry_model(artifact)
     temp_path = None
     try:
         with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as temp_file:

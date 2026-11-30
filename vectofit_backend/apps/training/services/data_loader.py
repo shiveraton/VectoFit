@@ -8,8 +8,8 @@ from itertools import combinations
 import cv2
 from django.conf import settings
 from rest_framework.exceptions import ValidationError
-from apps.analytics.services import fppa
-from apps.analytics.services.feature_schemas import schema_for_target
+from apps.analytics.services import fppa, knee_geometry
+from apps.analytics.services.feature_schemas import schema_for_target, schema_for_version
 from apps.analytics.services.schemav1.features import (
     FeatureExtractionError,
     extract_rep_features,
@@ -17,9 +17,7 @@ from apps.analytics.services.schemav1.features import (
 )
 from apps.datasets.models import Dataset, DatasetSample, DatasetVideo
 from apps.datasets.serializers import KneeAnnotationField
-from apps.datasets.services.knee_label import (
-    knee_label_evidence,
-)
+from .label_policy import resolve_label_source, training_label_evidence
 from apps.datasets.services.frontal import sample_angle
 
 from ..config import TARGET_TASK_PROFILES
@@ -73,6 +71,7 @@ class SampleSet:
         self.inspected_count = len(self.rows)
         self.annotation_evidence = []
         self.configuration_blockers = []
+        self.label_source = None
         self.eligibility_policy_version = (
             ELIGIBILITY_POLICY_VERSION
             if prediction_target == "knee_alignment"
@@ -122,6 +121,7 @@ class SampleSet:
                         f"LOPO participant {participant!r} leaves one class out of training."
                     )
         return {
+            "label_source": self.label_source,
             "eligibility_policy_version": self.eligibility_policy_version,
             "inspected_count": self.inspected_count,
             "eligible_count": len(self),
@@ -357,7 +357,7 @@ def _extract_sample_features(
     fallback_frame_width,
     fallback_frame_height,
 ):
-    if schema_version == fppa.FEATURE_SCHEMA_VERSION:
+    if schema_version in {fppa.FEATURE_SCHEMA_VERSION, knee_geometry.FEATURE_SCHEMA_VERSION}:
         fppa_frames = _fppa_frames_from_landmark_series(
             sample.rep_assessment.landmark_series
         )
@@ -378,7 +378,8 @@ def _extract_sample_features(
             fallback_frame_height,
         )
         effective_fps, timing_source = _required_training_frame_rate(sample, dataset)
-        extracted, fppa_metadata = fppa.extract_fppa_features(
+        extractor = knee_geometry.extract_geometry_features if schema_version == knee_geometry.FEATURE_SCHEMA_VERSION else fppa.extract_fppa_features
+        extracted, fppa_metadata = extractor(
             fppa_frames,
             frame_width=frame_width,
             frame_height=frame_height,
@@ -405,8 +406,16 @@ def prepare_knee_samples(
     *,
     fallback_frame_width=1280,
     fallback_frame_height=720,
+    label_source=None,
+    feature_schema_version=None,
 ):
-    schema = schema_for_target("knee_alignment")
+    try:
+        label_source = resolve_label_source(label_source)
+    except ValueError as exc:
+        raise TrainingConfigurationError(str(exc)) from exc
+    schema = schema_for_version(feature_schema_version) if feature_schema_version else schema_for_target("knee_alignment")
+    if schema is None or schema.prediction_target != "knee_alignment":
+        raise TrainingConfigurationError("Unknown knee-alignment feature schema.")
     features = list(selected_features or schema.feature_order)
     unknown = set(features) - set(schema.feature_order)
     if unknown:
@@ -423,6 +432,7 @@ def prepare_knee_samples(
         view_angle="frontal",
     )
     result.inspected_count = 0
+    result.label_source = label_source
     for dataset in datasets:
         if dataset.purpose != "training":
             result.configuration_blockers.append(
@@ -474,7 +484,7 @@ def prepare_knee_samples(
             if participant_id is None:
                 exclude("missing_participant", "No participant is assigned.")
                 continue
-            evidence = knee_label_evidence(sample)
+            evidence = training_label_evidence(sample, label_source)
             result.annotation_evidence.append({"sample_id": sample.pk, **evidence})
             annotations = evidence["annotations"]
             decision = evidence["adjudication"]
@@ -538,7 +548,10 @@ def prepare_knee_samples(
                     fallback_frame_width,
                     fallback_frame_height,
                 )
-                row = to_feature_row(extracted, features)
+                if schema.version == knee_geometry.FEATURE_SCHEMA_VERSION:
+                    row = [extracted[name] for name in features]
+                else:
+                    row = to_feature_row(extracted, features)
             except FrameTimingError as exc:
                 exclude("invalid_timing", str(exc))
                 continue
@@ -570,6 +583,7 @@ def prepare_knee_samples(
                     ),
                     "knee_annotations": annotations,
                     "adjudication": evidence.get("adjudication"),
+                    "label_source": label_source,
                     "annotated_at": (
                         sample.annotated_at.isoformat() if sample.annotated_at else None
                     ),
@@ -592,6 +606,8 @@ def build_samples(
     *,
     fallback_frame_width=1280,
     fallback_frame_height=720,
+    label_source=None,
+    feature_schema_version=None,
 ):
     if prediction_target not in {"binary_form", "error_type", "knee_alignment"}:
         raise TrainingConfigurationError(
@@ -611,6 +627,8 @@ def build_samples(
             selected_features,
             fallback_frame_width=fallback_frame_width,
             fallback_frame_height=fallback_frame_height,
+            label_source=label_source,
+            feature_schema_version=feature_schema_version,
         )
         if not result.rows or len(set(result.labels)) < 2:
             raise DatasetNotUsableError(

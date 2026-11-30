@@ -94,6 +94,16 @@ data/processed/
 /temp/
 /cache/
 
+# Experiment artifacts
+/vectofit_backend/debug_outputs/
+/vectofit_backend/outputs/
+/vectofit_backend/results/
+/vectofit_backend/m0_m1_results.json
+/vectofit_backend/training_job_*.json
+/vectofit_backend/annotation_audit_dataset_*.json
+/vectofit_backend/frontal_pilot_inventory.csv
+/vectofit_backend/pilot_sample_*_contact_sheet.jpg
+
 # ==========================================
 # Node (Angular/Ionic Frontend, if separate)
 # ==========================================

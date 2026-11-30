@@ -4,13 +4,60 @@ from time import perf_counter
 import numpy as np
 from xgboost.core import XGBoostError
 
-from apps.analytics.services.feature_schemas import schema_for_target
+from apps.analytics.services.feature_schemas import (
+    schema_for_target,
+    schema_for_version,
+)
 
 from ..models import ModelRegistry, TrainingJob
 from .trainer import load_model
 
 _MODEL_CACHE = {}
 _MODEL_CACHE_LIMIT = 8
+
+
+def predict_repetition_with_active_model(
+    frames, *, frame_width, frame_height, native_fps, view_angle
+):
+    from apps.analytics.services import fppa, knee_geometry
+
+    candidates = list(
+        ModelRegistry.objects.select_related("training_job")
+        .filter(
+            name="vectofit-squat-classifier",
+            is_active=True,
+            training_job__status=TrainingJob.Status.COMPLETED,
+            training_job__view_angle=view_angle,
+            training_job__prediction_target="knee_alignment",
+        )
+        .order_by("-created_at")[:2]
+    )
+    if not candidates:
+        raise ModelInferenceError(
+            "No active registered knee-alignment model matches this view.",
+            status_code=404,
+        )
+    if len(candidates) != 1:
+        raise ModelInferenceError(
+            "More than one active model matches this configuration."
+        )
+    model = candidates[0]
+    version = model.training_job.feature_schema_version
+    if version == knee_geometry.FEATURE_SCHEMA_VERSION:
+        extractor = knee_geometry.extract_geometry_features
+    elif version == fppa.FEATURE_SCHEMA_VERSION:
+        extractor = fppa.extract_fppa_features
+    else:
+        raise ModelInferenceError("The active model has an unsupported feature schema.")
+    features, metadata = extractor(
+        frames,
+        frame_width=frame_width,
+        frame_height=frame_height,
+        native_fps=native_fps,
+    )
+    if not metadata.get("valid") or features is None:
+        raise ModelInferenceError("Repetition features are unavailable.")
+    return predict_with_model(model, features=features, feature_schema_version=version)
 
 
 class ModelInferenceError(Exception):
@@ -52,7 +99,19 @@ def predict_with_active_model(
     model_name: str = "vectofit-squat-classifier",
     feature_schema_version: str | None = None,
 ) -> dict:
-    expected_schema = schema_for_target(prediction_target).version
+    schema = (
+        schema_for_version(feature_schema_version)
+        if prediction_target == "knee_alignment" and feature_schema_version
+        else schema_for_target(prediction_target)
+    )
+    if schema is None or (
+        prediction_target == "knee_alignment"
+        and schema.prediction_target != prediction_target
+    ):
+        raise ModelInferenceError(
+            "Unsupported feature schema for this prediction target."
+        )
+    expected_schema = schema.version
     feature_schema_version = feature_schema_version or expected_schema
     if feature_schema_version != expected_schema:
         raise ModelInferenceError(
@@ -69,6 +128,7 @@ def predict_with_active_model(
             training_job__status=TrainingJob.Status.COMPLETED,
             training_job__view_angle=view_angle,
             training_job__prediction_target=prediction_target,
+            training_job__feature_schema_version=feature_schema_version,
         )
         .order_by("-created_at")
     )
@@ -98,7 +158,18 @@ def predict_with_model(
 ) -> dict:
     job = registry_entry.training_job
     prediction_target = job.prediction_target
-    schema = schema_for_target(prediction_target)
+    schema = (
+        schema_for_version(job.feature_schema_version)
+        if prediction_target == "knee_alignment"
+        else schema_for_target(prediction_target)
+    )
+    if schema is None or (
+        prediction_target == "knee_alignment"
+        and schema.prediction_target != prediction_target
+    ):
+        raise ModelInferenceError(
+            "The selected model has an unsupported feature schema."
+        )
 
     if job.status != TrainingJob.Status.COMPLETED:
         raise ModelInferenceError("The selected model has not completed training.")
@@ -143,14 +214,20 @@ def predict_with_model(
     vector_started = perf_counter()
 
     try:
-        vector = [float(features[name]) for name in expected_features]
+        vector = [
+            float(features[name]) if features[name] is not None else float("nan")
+            for name in expected_features
+        ]
     except (TypeError, ValueError) as exc:
         raise ModelInferenceError(
             "Model features must be numeric values.",
             status_code=400,
         ) from exc
 
-    if not all(isfinite(value) for value in vector):
+    geometry = job.feature_schema_version == "knee_geometry_v1"
+    if any(
+        np.isinf(value) or (not geometry and not isfinite(value)) for value in vector
+    ):
         raise ModelInferenceError(
             "Model features must be finite numbers.",
             status_code=400,
@@ -220,6 +297,8 @@ def predict_with_model(
         "class_probabilities": class_probabilities,
         "model_loading_ms": model_loading_ms,
         "inference_ms": inference_ms,
+        "decision_threshold": getattr(estimator, "threshold", 0.5),
+        "score_kind": getattr(estimator, "score_kind", "uncalibrated_probability"),
     }
 
     if prediction_target == TrainingJob.PredictionTarget.BINARY_FORM:

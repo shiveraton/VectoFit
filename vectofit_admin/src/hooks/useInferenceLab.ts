@@ -17,7 +17,7 @@ export function useInferenceLab() {
   const [page, setPage] = useState(1);
   const modelsQuery = useQuery({ queryKey: queryKeys.models, queryFn: modelService.getModels });
   const models = (modelsQuery.data ?? []).filter((model) =>
-    model.view_angle === "frontal" && model.prediction_target === "knee_alignment" && model.feature_schema_version === "fppa_v2",
+    model.view_angle === "frontal" && model.prediction_target === "knee_alignment" && ["fppa_v2", "knee_geometry_v1"].includes(model.feature_schema_version),
   );
   const model = useQuery({
     queryKey: queryKeys.model(modelId ?? 0),

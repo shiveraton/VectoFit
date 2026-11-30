@@ -22,6 +22,12 @@ const splitOptions: {
       "Reserve a group of participants for testing and train on the rest.",
   },
   {
+    value: "grouped_k_fold",
+    label: "GROUPED K-FOLD (5 FOLDS)",
+    description:
+      "Test each participant once across five folds. Requires at least five participants.",
+  },
+  {
     value: "leave_one_participant_out",
     label: "LOPO",
     description:

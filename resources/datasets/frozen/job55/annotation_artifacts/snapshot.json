@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-11-27T20:06:29.035940+00:00",
+  "dataset_id": 21,
+  "manifest_sha256": "7ca2e122259e8096fdfb361e6f6606449f629282c0b9f6c971e9d1104e27c498",
+  "selection_policy": "Latest created_at then ID per sample/annotator at exported_at; cleared and missing ratings retained.",
+  "annotators": [
+    "annotator_01",
+    "annotator_02"
+  ],
+  "video_count": 45,
+  "repetition_count": 369,
+  "history_included": true,
+  "sha256": {
+    "annotator_01.csv": "467f579f751d00cae3bfeb7647850801f054772c4b44a861065446ded3cd5f77",
+    "annotator_02.csv": "3aece3b00e56dcee0933cd71b4a699ecef4df13aa3316522931842eef810f40a",
+    "history.csv": "335f85fa1aff307939f6e22422520cf38d3e2ca47ccef524991fad2244e59d47",
+    "repetitions.csv": "eef39d1aea1dd68d5b86c68ae788b7853348a70313d98d52f34cf00c354d533c"
+  }
+}

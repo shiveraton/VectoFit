@@ -12,9 +12,11 @@ class TrainingJob(models.Model):
 
     class Algorithm(models.TextChoices):
         XGBOOST = "xgboost", "XGBoost"
+        GEOMETRY = "geometry_auto", "Geometry with nested model selection"
 
     class TrainingSplit(models.TextChoices):
         HOLDOUT = "holdout", "Hold-out by participant"
+        GROUPED_K_FOLD = "grouped_k_fold", "Grouped 5-Fold"
         LOPO = "leave_one_participant_out", "Leave-One-Participant-Out"
 
     class PredictionTarget(models.TextChoices):
@@ -99,7 +101,7 @@ class TrainingJob(models.Model):
         choices=TrainingSplit.choices,
         default=TrainingSplit.HOLDOUT,
         help_text=(
-            "How train/test sets are formed. Both keep each participant on one side."
+            "How train/test sets are formed. Each participant stays on one side per fold."
         ),
     )
 

@@ -1,0 +1,61 @@
+Synthetic weighting and weaker-class recall experiment
+
+Run from vectofit_backend:
+.venv/Scripts/python.exe manage.py compare_valgus_synthesis --job 46 --output-dir debug_outputs/job46_valgus_weighted_min_recall --selection-metric min_recall --synthetic-weights 0.25 0.5 1.0 --register
+
+Frozen reference: Job 55 / model 21. This experiment uses a separate output
+directory and new inactive registry entry. The frozen archive is unchanged.
+
+The synthetic recipe, real inputs, three feature profiles, model candidates,
+threshold grid, and 15 real outer folds match the previous experiment.
+Within each outer training fold, three participant-grouped inner folds select
+the classifier synthetic-row weight (0.25, 0.5, or 1.0), model and threshold.
+Real rows have classifier weight 1. Training row counts remain balanced;
+weighted class totals need not be balanced. Fold-local imputation and scaling
+remain unweighted, so this tests classifier weighting specifically.
+
+Selection maximizes the lower of aligned and deviation recall, with ties
+broken by balanced accuracy, overall accuracy, then proximity to threshold
+0.5. Outer evaluation uses only real rows. Synthetic relatives of validation
+or test participants cannot enter training. No outer scores select weights.
+
+All three weights are evaluated inside selection. This is one nested search,
+not three separate outer-test runs from which a winner is chosen afterward.
+
+Success criterion: both class recalls >=80% in every outer repeat. Report
+minimum repeat recalls and weight-selection counts, even if the criterion
+fails. Repeats reuse the same people and do not establish external stability.
+The metrics concern binary deviation detection, not side/direction prediction.
+
+Ten focused tests passed, covering classifier weight support for every model
+family, preservation of real row weights, minimax recall selection, fold
+isolation, synthesis and registration provenance.
+
+Completed result: TrainingJob 57, ModelRegistry 23 (inactive).
+
+Metric                    Frozen Job 55   Weighted/minimum-recall Job 57
+Overall accuracy          80.64%          75.43%
+Balanced accuracy         72.04%          75.17%
+Aligned recall            54.71%          74.64%
+Any-deviation recall      89.38%          75.70%
+Macro F1                  73.05%          71.34%
+Valgus deviation recall   93.94%          77.78%
+Varus deviation recall    89.02%          75.79%
+
+Repeat | Aligned recall | Deviation recall | Balanced accuracy | Accuracy
+1      | 75.00%         | 75.09%           | 75.05%            | 75.07%
+2      | 78.26%         | 74.73%           | 76.49%            | 75.62%
+3      | 70.65%         | 77.29%           | 73.97%            | 75.62%
+
+Success criterion failed: neither recall reached >=80% in every repeat.
+Minimum aligned recall was 70.65%; minimum deviation recall was 74.73%.
+Inner selection chose weight .25 in 8 folds, .5 in 6, and 1.0 in 1.
+The final all-data selection chose weight 1.0, symmetric ExtraTrees,
+min_samples_leaf=5, 200 trees, threshold .55, with 511 rows per class.
+Its inner balanced accuracy of 81.78% is a selection score, not the held-out
+result. Report the outer figures above when assessing this experiment.
+
+Decision: retain frozen Job 55. This combined weighting/selection experiment
+did not establish stable 80-85% recognition of both classes. Keep the new
+model experimental and inactive; assess further improvements with new real
+participants rather than interpreting repeated reuse as external validation.

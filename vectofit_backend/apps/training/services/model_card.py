@@ -16,6 +16,7 @@ from xgboost.core import XGBoostError
 
 from apps.analytics.services.feature_schemas import (
     CURRENT,
+    schema_for_training,
     schema_for_version,
 )
 
@@ -110,10 +111,10 @@ def _artifact_check(entry):
         return (
             True,
             False,
-            f"The registered artifact is not a valid XGBoost model: {exc}",
+            f"The registered artifact is not a valid model: {exc}",
         )
 
-    return True, True, "The registered artifact is readable and loads as XGBoost."
+    return True, True, "The registered artifact is readable and loads successfully."
 
 
 def _data_provenance(manifest):
@@ -152,9 +153,11 @@ def build_model_card(entry):
             "Training job completed",
             STATUS_PASS if job.status == TrainingJob.Status.COMPLETED else STATUS_FAIL,
             f"Training job #{job.pk} status is {job.status}.",
-            None
-            if job.status == TrainingJob.Status.COMPLETED
-            else "Retrain the model and confirm the job reaches COMPLETED.",
+            (
+                None
+                if job.status == TrainingJob.Status.COMPLETED
+                else "Retrain the model and confirm the job reaches COMPLETED."
+            ),
         )
     )
 
@@ -165,13 +168,20 @@ def build_model_card(entry):
             "Camera angle recorded",
             STATUS_PASS if angle_recorded else STATUS_FAIL,
             f"Recorded camera angle: {job.view_angle or 'unspecified'}.",
-            None
-            if angle_recorded
-            else "Retrain with an explicit diagonal, frontal, or sagittal angle.",
+            (
+                None
+                if angle_recorded
+                else "Retrain with an explicit diagonal, frontal, or sagittal angle."
+            ),
         )
     )
 
-    expected_schema = CURRENT.get(job.prediction_target)
+    try:
+        expected_schema = schema_for_training(
+            job.prediction_target, job.algorithm
+        ).version
+    except ValueError:
+        expected_schema = CURRENT.get(job.prediction_target)
     schema = schema_for_version(job.feature_schema_version)
     schema_matches = (
         schema is not None
@@ -188,9 +198,11 @@ def build_model_card(entry):
                 f"current schema for {job.prediction_target} is "
                 f"{expected_schema or 'unspecified'}."
             ),
-            None
-            if schema_matches
-            else "Retrain with the current feature extraction schema before activation.",
+            (
+                None
+                if schema_matches
+                else "Retrain with the current feature extraction schema before activation."
+            ),
         )
     )
 
@@ -199,19 +211,20 @@ def build_model_card(entry):
             job.view_angle == "frontal"
             and schema is not None
             and bool(job.feature_selection)
-            and list(job.feature_selection) == [
-                name for name in schema.feature_order if name in job.feature_selection
-            ]
+            and list(job.feature_selection)
+            == [name for name in schema.feature_order if name in job.feature_selection]
         )
         checks.append(
             _check(
                 "m1_contract",
-                "Frontal FPPA configuration",
+                "Frontal knee-alignment configuration",
                 STATUS_PASS if m1_contract_ok else STATUS_FAIL,
                 "FPPA models require the frontal view and a non-empty feature subset in schema order.",
-                None
-                if m1_contract_ok
-                else "Retrain using frontal FPPA inputs in schema order.",
+                (
+                    None
+                    if m1_contract_ok
+                    else "Retrain using frontal FPPA inputs in schema order."
+                ),
             )
         )
 
@@ -221,21 +234,25 @@ def build_model_card(entry):
             "artifact_present",
             "Registry artifact present",
             STATUS_PASS if artifact_present else STATUS_FAIL,
-            artifact_detail
-            if not artifact_present
-            else "A registry artifact file exists.",
+            (
+                artifact_detail
+                if not artifact_present
+                else "A registry artifact file exists."
+            ),
             None if artifact_present else "Re-register or retrain the model artifact.",
         )
     )
     checks.append(
         _check(
             "artifact_loadable",
-            "Artifact loads as XGBoost",
+            "Model artifact loads",
             STATUS_PASS if artifact_loadable else STATUS_FAIL,
             artifact_detail,
-            None
-            if artifact_loadable
-            else "Replace the artifact with a valid serialized XGBoost model.",
+            (
+                None
+                if artifact_loadable
+                else "Replace the artifact with a valid serialized model."
+            ),
         )
     )
 
@@ -250,9 +267,11 @@ def build_model_card(entry):
                 if manifest_present
                 else "No training manifest is stored for this model."
             ),
-            None
-            if manifest_present
-            else "Retrain so the exact sample IDs, labels, and splits are recorded.",
+            (
+                None
+                if manifest_present
+                else "Retrain so the exact sample IDs, labels, and splits are recorded."
+            ),
         )
     )
 
@@ -283,9 +302,11 @@ def build_model_card(entry):
             "Manifest integrity verified",
             integrity_status,
             integrity_detail,
-            None
-            if integrity_status == STATUS_PASS
-            else "Retrain from the original data to regenerate a verifiable manifest.",
+            (
+                None
+                if integrity_status == STATUS_PASS
+                else "Retrain from the original data to regenerate a verifiable manifest."
+            ),
         )
     )
 
@@ -305,11 +326,13 @@ def build_model_card(entry):
                 f"{provenance['participant_count']} participants and "
                 f"{nonhuman_count} labels without verified human provenance recorded."
             ),
-            None
-            if provenance_ok
-            else (
-                "Retrain with at least two participants and explicit human "
-                "annotations for every training label."
+            (
+                None
+                if provenance_ok
+                else (
+                    "Retrain with at least two participants and explicit human "
+                    "annotations for every training label."
+                )
             ),
         )
     )
@@ -333,9 +356,11 @@ def build_model_card(entry):
                 if class_mapping
                 else "No class mapping or target names were recorded."
             ),
-            None
-            if class_metadata_ok
-            else "Retrain so the confusion matrix has an explicit class-label ordering.",
+            (
+                None
+                if class_metadata_ok
+                else "Retrain so the confusion matrix has an explicit class-label ordering."
+            ),
         )
     )
 
@@ -354,9 +379,11 @@ def build_model_card(entry):
                 if metrics_ok
                 else "Held-out metrics or a non-empty test set are missing."
             ),
-            None
-            if metrics_ok
-            else "Complete an evaluation with at least one held-out test sample.",
+            (
+                None
+                if metrics_ok
+                else "Complete an evaluation with at least one held-out test sample."
+            ),
         )
     )
 
@@ -386,22 +413,31 @@ def build_model_card(entry):
                     + ", ".join(missing_classes or ["unknown"])
                 )
             ),
-            None
-            if coverage_ok
-            else "Collect data from more participants so every class is held out.",
+            (
+                None
+                if coverage_ok
+                else "Collect data from more participants so every class is held out."
+            ),
         )
     )
 
-    split_ok = job.split_strategy in {"group_by_participant", "leave_one_participant_out"}
+    split_ok = job.split_strategy in {
+        "holdout",
+        "group_by_participant",
+        "grouped_k_fold",
+        "leave_one_participant_out",
+    }
     checks.append(
         _check(
             "group_split",
             "Participant-grouped split",
             STATUS_PASS if split_ok else STATUS_WARN,
             f"Recorded split strategy: {job.split_strategy or 'unspecified'}.",
-            None
-            if split_ok
-            else "Prefer a participant-grouped split to prevent subject-level leakage.",
+            (
+                None
+                if split_ok
+                else "Prefer a participant-grouped split to prevent subject-level leakage."
+            ),
         )
     )
 
@@ -456,7 +492,11 @@ def build_model_card(entry):
         "prediction_target": job.prediction_target,
         "view_angle": job.view_angle,
         "feature_schema_version": job.feature_schema_version,
-        "evaluation_scope": "held_out_test_set",
+        "evaluation_scope": (
+            "repeated_nested_participant_cv"
+            if metrics.get("evaluation_repeats", 1) > 1
+            else "held_out_test_set"
+        ),
         "held_out_test_count": job.test_count,
         "data_provenance": provenance,
     }

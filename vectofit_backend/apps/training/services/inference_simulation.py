@@ -10,6 +10,8 @@ from apps.analytics.services.fppa import (
     extract_fppa_features,
 )
 from apps.analytics.services.schemav1.features import FeatureExtractionError
+from apps.analytics.services import knee_geometry
+from apps.analytics.services.feature_schemas import schema_for_version
 from apps.assessments.services.repetition_extractor import collect_repetition_entries
 from apps.assessments.services.video_processor import VideoProcessor
 
@@ -26,14 +28,16 @@ def validate_simulation_model(model):
         job.status != TrainingJob.Status.COMPLETED
         or job.view_angle != "frontal"
         or job.prediction_target != "knee_alignment"
-        or job.feature_schema_version != FEATURE_SCHEMA_VERSION
+        or job.feature_schema_version
+        not in {FEATURE_SCHEMA_VERSION, knee_geometry.FEATURE_SCHEMA_VERSION}
     ):
-        raise ValueError("Choose a completed frontal FPPA v2 knee-alignment model.")
+        raise ValueError("Choose a completed frontal knee-alignment model.")
     features = job.feature_selection or []
     if (
         not features
         or len(features) != len(set(features))
-        or set(features) - set(M1_FEATURES)
+        or set(features)
+        - set(schema_for_version(job.feature_schema_version).feature_order)
     ):
         raise ValueError("The model has an invalid recorded feature selection.")
     if not model.artifact or not model.artifact.storage.exists(model.artifact.name):
@@ -79,6 +83,7 @@ def prepare_simulation(simulation):
     prepared = []
     for number, repetition in enumerate(repetitions, start=1):
         entries = repetition["entries"]
+        geometry_features = None
         try:
             features, metadata = extract_fppa_features(
                 entries,
@@ -92,6 +97,17 @@ def prepare_simulation(simulation):
             ):
                 features = None
                 metadata = {"valid": False, "reason": "non_finite_features"}
+            if features and metadata.get("valid"):
+                try:
+                    geometry_features, _ = knee_geometry.extract_geometry_features(
+                        entries,
+                        frame_width=result["coordinate_width"],
+                        frame_height=result["coordinate_height"],
+                        native_fps=result["native_fps"],
+                        sample_step=result["sample_step"],
+                    )
+                except (FeatureExtractionError, ValueError, TypeError):
+                    geometry_features = None
         except (FeatureExtractionError, ValueError, TypeError):
             features = None
             metadata = {"valid": False, "reason": "feature_extraction_failed"}
@@ -103,6 +119,7 @@ def prepare_simulation(simulation):
                 "valid": bool(metadata.get("valid") and features),
                 "reason": metadata.get("reason"),
                 "features": features or {},
+                "geometry_features": geometry_features,
             }
         )
     simulation.repetitions = prepared
@@ -131,10 +148,30 @@ def run_simulation_model(run):
                 }
             )
             continue
+        geometry = (
+            run.model.training_job.feature_schema_version
+            == knee_geometry.FEATURE_SCHEMA_VERSION
+        )
+        features = (
+            repetition.get("geometry_features") if geometry else repetition["features"]
+        )
+        if features is None:
+            predictions.append(
+                {
+                    "rep_number": repetition["rep_number"],
+                    "status": "not_assessed",
+                    "reason": "geometry_features_unavailable",
+                }
+            )
+            continue
         result = predict_with_model(
             run.model,
-            features=repetition["features"],
-            feature_schema_version=run.simulation.feature_schema_version,
+            features=features,
+            feature_schema_version=(
+                knee_geometry.FEATURE_SCHEMA_VERSION
+                if geometry
+                else run.simulation.feature_schema_version
+            ),
         )
         predictions.append({"rep_number": repetition["rep_number"], **result})
         loading_ms += result["model_loading_ms"]

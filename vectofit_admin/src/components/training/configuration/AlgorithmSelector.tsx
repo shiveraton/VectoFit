@@ -1,39 +1,28 @@
-import { bindStyles, scopeAttributes } from "../../../presentation";
+import { useId } from "react";
+import { trainingService } from "../../../services/trainingService";
+import { bindStyles } from "../../../presentation";
 import styles from "./AlgorithmSelector.module.css";
-export default function AlgorithmSelector(input: {}) {
+
+type Props = { value: string; onChange: (value: string) => void; disabled?: boolean };
+
+export default function AlgorithmSelector({ value, onChange, disabled }: Props) {
   const cx = bindStyles(styles);
+  const id = useId();
   return (
-    <>
-      <section
-        {...scopeAttributes(input)}
-        data-v-algorithm-selector=""
-        className={cx("configuration-section")}
-      >
-        <div data-v-algorithm-selector="" className={cx("configuration-label")}>
-          <div data-v-algorithm-selector="">
-            <strong data-v-algorithm-selector="">{"Current Model"}</strong>
-            <span data-v-algorithm-selector="">
-              {"The FPPA M1 experiment uses a fixed XGBoost classifier."}
-            </span>
-          </div>
-        </div>
-        <div
-          data-v-algorithm-selector=""
-          className={cx("algorithm-card selected")}
-        >
-          <span data-v-algorithm-selector="" className={cx("algorithm-icon")}>
-            {"XGB"}
-          </span>
-          <span data-v-algorithm-selector="" className={cx("algorithm-copy")}>
-            <strong data-v-algorithm-selector="">{"XGBoost · FPPA M1"}</strong>
-            <span data-v-algorithm-selector="">
-              {
-                "Predicts human-reviewed good/bad knee-alignment labels from the fixed FPPA v2 feature schema."
-              }
-            </span>
-          </span>
-        </div>
-      </section>
-    </>
+    <section data-v-algorithm-selector="" className={cx("configuration-section")}>
+      <label data-v-algorithm-selector="" htmlFor={id} className={cx("configuration-label")}>
+        Training Pipeline
+      </label>
+      <select id={id} value={value} onChange={(event) => onChange(event.target.value)} disabled={disabled}>
+        {trainingService.getAvailableAlgorithms().map((algorithm) => (
+          <option key={algorithm.id} value={algorithm.id}>{algorithm.name}</option>
+        ))}
+      </select>
+      <p data-v-algorithm-selector="">
+        {value === "geometry_auto"
+          ? "Selects among geometry (30), geometry with motion (47), and symmetric (20) features using three inner participant folds. Tests 12 model settings and tunes the decision threshold inside training data. Grouped K-Fold runs five outer folds across three seeds. Accuracy is exploratory and may differ from the earlier 80.8% result."
+          : "Uses selected FPPA features and your XGBoost settings."}
+      </p>
+    </section>
   );
 }

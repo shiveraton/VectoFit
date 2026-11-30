@@ -22,6 +22,8 @@ interface Props {
   summaryText: string;
   canStartTraining: boolean;
   isTraining: boolean;
+  selectedAlgorithmId: string;
+  onAlgorithmChange: (value: string) => void;
   trainingSplit: TrainingSplit;
   onSplitChange: (value: TrainingSplit) => void;
   testSize: number;
@@ -84,14 +86,14 @@ export default function TrainingConfiguration(input: Props & Callbacks) {
             emit("toggle-dataset", event);
           }}
         ></DatasetSelector>
-        <FeatureSelector
+        {props.selectedAlgorithmId !== "geometry_auto" && <FeatureSelector
           data-v-training-configuration=""
           features={features}
           onToggle={props.onToggleFeature}
           disabled={isTraining}
-        ></FeatureSelector>
+        ></FeatureSelector>}
         <div className={styles.modelSection}>
-          <AlgorithmSelector data-v-training-configuration=""></AlgorithmSelector>
+          <AlgorithmSelector value={props.selectedAlgorithmId} onChange={props.onAlgorithmChange} disabled={isTraining} />
           <SplitSelector
             value={props.trainingSplit}
             onChange={props.onSplitChange}
@@ -100,13 +102,13 @@ export default function TrainingConfiguration(input: Props & Callbacks) {
             disabled={isTraining}
           />
         </div>
-        <HyperparameterPanel
+        {props.selectedAlgorithmId !== "geometry_auto" && <HyperparameterPanel
           data-v-training-configuration=""
           hyperparameters={hyperparameters}
           onSetHyperparameter={(event) => {
             emit("set-hyperparameter", event.key, event.value);
           }}
-        ></HyperparameterPanel>
+        ></HyperparameterPanel>}
       </div>
       <footer
         {...scopeAttributes(input)}

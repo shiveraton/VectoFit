@@ -1,0 +1,18 @@
+{
+  "baseline_job_id": 55,
+  "model_id": 21,
+  "source_job_id": 46,
+  "frozen_at_utc": "2026-11-30T18:42:43.392399+00:00",
+  "accuracy": 0.806392694063927,
+  "balanced_accuracy": 0.720437171524128,
+  "aligned_recall": 0.5471014492753623,
+  "deviation_recall": 0.8937728937728938,
+  "valgus_deviation_recall": 0.9393939393939394,
+  "real_evaluation_samples": 365,
+  "final_training_rows": 1022,
+  "manifest_sha256": "4c01411b38b4973a90f32500d4acc3c831256772ff5b1360f3225c8a9cf34cab",
+  "artifact_sha256": "14efeff4da51290098ec7fb7214ffffa405e728663361a2d87e9d4f46586576c",
+  "scope": "Archived snapshot; database records and filesystem are not write-locked. No activation change.",
+  "future_collection": "Separate dataset and new training jobs. Preserve this baseline and original annotation records.",
+  "restoration": "Artifact requires the original Django signing key or SECRET_KEY_FALLBACKS and matching dependency versions. No secrets included."
+}

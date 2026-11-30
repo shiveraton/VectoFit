@@ -24,10 +24,10 @@ const useDraft = create<TrainingDraft>(() => ({
   selectedDatasetIds: [],
   selectedViewAngle: "frontal",
   selectedFeatureIds: trainingService.getAvailableFeatures().map((feature) => feature.id),
-  selectedAlgorithmId: "xgboost",
+  selectedAlgorithmId: "geometry_auto",
   hyperparameters: {},
   selectedJobId: null,
-  trainingSplit: "holdout",
+  trainingSplit: "grouped_k_fold",
   testSize: 0.3,
 }));
 export function useTraining() {
@@ -57,7 +57,7 @@ export function useTraining() {
   const trainingJobs = (jobs.data ?? []).filter(
     (job) =>
       job.prediction_target === "knee_alignment" &&
-      job.feature_schema_version === "fppa_v2",
+      ["fppa_v2", "knee_geometry_v1"].includes(job.feature_schema_version),
   );
   const previous = useRef(new Map<number, string>());
   useEffect(() => {
@@ -135,21 +135,21 @@ export function useTraining() {
   const canStartTraining =
     draft.selectedDatasetIds.length > 0 &&
     draft.selectedViewAngle !== null &&
-    selectedFeatures.length > 0 &&
+    (draft.selectedAlgorithmId === "geometry_auto" || selectedFeatures.length > 0) &&
     selectedAlgorithm !== null &&
     !isTraining;
   const summaryCards = [
     {
       label: "Total Runs",
       value: trainingJobs.length,
-      description: "FPPA v2 knee-alignment experiments",
+      description: "Knee-alignment experiments",
       icon: "R",
       variant: "samples" as const,
     },
     {
       label: "Completed Runs",
       value: completedJobs.length,
-      description: "Completed FPPA runs",
+      description: "Completed training runs",
       icon: "C",
       variant: "correct" as const,
     },
@@ -182,7 +182,7 @@ export function useTraining() {
       trainingJobs[0] ??
       null,
     summaryCards,
-    configSummaryText: `${draft.selectedDatasetIds.length ? `${draft.selectedDatasetIds.length} dataset(s)` : "No datasets"} · frontal view · FPPA knee alignment · ${selectedFeatures.length} selected FPPA features · XGBoost`,
+    configSummaryText: `${draft.selectedDatasetIds.length} dataset(s) · frontal view · ${selectedAlgorithm?.name ?? "Choose a model"}`,
     canStartTraining,
     isLoading: jobs.isPending || data.isPending,
     isTraining,
@@ -220,6 +220,7 @@ export function useTraining() {
       })),
     setTrainingSplit: (trainingSplit: TrainingSplit) =>
       useDraft.setState({ trainingSplit }),
+    setAlgorithm: (selectedAlgorithmId: string) => useDraft.setState({ selectedAlgorithmId }),
     setTestSize: (testSize: number) => useDraft.setState({ testSize }),
     startTraining: async () => {
       if (!canStartTraining || !selectedAlgorithm || !draft.selectedViewAngle)
@@ -230,8 +231,8 @@ export function useTraining() {
           algorithm: selectedAlgorithm.id,
           view_angle: draft.selectedViewAngle,
           prediction_target: "knee_alignment",
-          feature_selection: selectedFeatures.map((feature) => feature.id),
-          hyperparameters: draft.hyperparameters,
+          ...(selectedAlgorithm.id === "geometry_auto" ? {} : { feature_selection: selectedFeatures.map((feature) => feature.id) }),
+          hyperparameters: selectedAlgorithm.id === "geometry_auto" ? {} : draft.hyperparameters,
           split_strategy: draft.trainingSplit,
           ...(draft.trainingSplit === "holdout"
             ? { test_size: draft.testSize }

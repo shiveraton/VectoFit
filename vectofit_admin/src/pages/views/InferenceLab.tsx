@@ -193,9 +193,12 @@ export default function InferenceLab() {
               ))}
             </select>
           </label>
+          {lab.models.find((model) => model.id === lab.modelId)?.feature_schema_version === "knee_geometry_v1" && (
+            <p>Geometry predictions use the saved decision threshold. Scores are uncalibrated; SVM scores are transformed decision values.</p>
+          )}
           {!lab.isLoadingModels && !lab.models.length && (
             <p>
-              No compatible frontal FPPA v2 models are available. Complete
+              No compatible frontal knee-alignment models are available. Complete
               training first.
             </p>
           )}

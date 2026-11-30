@@ -1,0 +1,124 @@
+Synthetic valgus and aligned balancing experiment
+
+Run from vectofit_backend:
+.venv/Scripts/python.exe manage.py compare_valgus_synthesis --job 46 --output-dir debug_outputs/job46_valgus_balanced
+
+This is a local experiment, not an admin-import dataset. It does not modify
+real samples, jaymorales annotations, model activation, or production training.
+
+Parents are Job 46's original jaymorales-aligned samples. The shared extractor
+must reproduce each parent's original FPPA before generating candidates.
+Parents with missing or low-visibility hip/knee/ankle points are rejected.
+
+Bad candidates: left-only, right-only, and bilateral inward knee displacement,
+with a 12- or 18-degree bottom target determined by parent sample ID parity.
+The displacement grows smoothly toward the original bottom and returns to
+zero at the endpoints. Hip and ankle positions stay fixed. All geometry and
+motion features are re-extracted from transformed frames; feature columns
+are never edited directly. Smoothed target-side bottom FPPA must exceed the
+existing 10-degree inward cutoff. Opposite knees retain the original pose,
+whose aligned status comes from the source rating, not the numerical cutoff.
+
+Good candidates: six temporal warps, each with and without reflection and
+left/right landmark swapping. Labels are inferred to be preserved, not new
+human annotations. Every candidate retains its parent sample and participant.
+
+The candidate pool is precomputed for reproducibility. Before EVERY fit,
+including inner selection, it is restricted to parents in that training
+partition. All real rows and eligible synthetic bad candidates are retained;
+synthetic good candidates are sampled deterministically to equal class counts.
+Validation and test rows remain original real repetitions. Balance applies
+only to training, not evaluation. Synthetic rows receive ordinary row weight.
+
+The original three feature profiles, 12 model configurations, thresholds,
+GroupKFold inner selection, and 15 frozen outer folds are retained. Baseline
+models are refitted and must reproduce Job 46's real held-out predictions.
+Scores report binary aligned/deviation accuracy, balanced accuracy, class
+recalls, and deviation recall on real valgus/varus-labeled subsets.
+
+Outputs: plan.json, synthetic_candidates.json (frames, features, inferred
+labels, parameters, provenance and rejected recipes), fold files, summary.json.
+Completed folds can be resumed with the same command and plan.
+
+Limitations: 2D landmark perturbations do not establish anatomical or clinical
+validity. No new independent people are created. Valgus validation is limited
+by the existing real annotations and participant coverage. Results remain
+exploratory because the same participants informed previous experiments.
+
+Completed held-out evaluation
+Candidate pool: 1,342 sequences (1,104 inferred good, 238 inferred bad).
+38 recipes were rejected. Five focused synthesis/isolation tests passed.
+Every baseline held-out prediction reproduced Job 46 exactly.
+
+Metric                         Job 46       Augmented
+Overall accuracy               80.73%       80.64%
+Balanced accuracy              71.14%       72.04%
+Aligned recall                 51.81%       54.71%
+Any-deviation recall           90.48%       89.38%
+Real valgus deviation recall   79.80%       93.94%
+Real varus deviation recall    91.67%       89.02%
+
+Augmented accuracy by repeat: 80.00%, 80.55%, 81.37%.
+Valgus recall uses 33 real annotated repetitions, each evaluated three times
+(99 predictions), not 99 independent samples. Mixed valgus/varus repetitions
+appear in both subtype summaries. These metrics measure binary deviation
+detection, not correct side or direction classification.
+
+Decision: promising for detecting existing valgus-labeled examples, but no
+overall accuracy improvement. Keep the current production model unchanged.
+The final all-data fit is saved separately as experimental_model.vfg with
+selection/provenance in final_model.json. Its training score is not used as
+an evaluation result. The artifact is neither registered nor activated.
+
+Admin training-history run
+To rerun the recipe and register the completed experiment as a separate job:
+.venv/Scripts/python.exe manage.py compare_valgus_synthesis --job 46 --output-dir debug_outputs/job46_valgus_admin_run --register
+
+Registration creates a new completed TrainingJob and an inactive ModelRegistry
+entry. It preserves the original datasets and annotation records. The new
+manifest explicitly lists inferred synthetic candidates and the final/fold
+training selections; real-only test IDs remain separate. sample_count counts
+the real plus synthetic candidate pool; train_count counts the final selected
+training rows. Synthetic labels retain their inferred origin, so existing
+human-provenance activation checks continue to apply without exceptions.
+The registered_run.json output records the resulting job and model IDs.
+
+Completed admin run: TrainingJob 55, ModelRegistry 21 (inactive).
+Its original working output is now preserved in
+resources/datasets/frozen/job55/experiment/; the duplicate debug_outputs
+working directory was removed during cleanup. The command above creates
+a new working directory and run if executed again.
+The fresh 15-fold run reproduced 80.64% real-only overall accuracy and
+93.94% deviation recall on the existing real valgus-labeled subset.
+Final estimator: symmetric profile, ExtraTrees with min_samples_leaf=5,
+200 trees, threshold 0.65; final fit has 511 bad and 511 good rows.
+
+Alignment-recognition experiment
+.venv/Scripts/python.exe manage.py compare_valgus_synthesis --job 46 --output-dir debug_outputs/job46_valgus_balanced_selection --selection-metric balanced_accuracy --register
+
+This experiment changes only the inner model/threshold selection objective.
+Candidate data, augmentation, models, thresholds, and real outer partitions
+remain the same. Eligible candidates are ranked by balanced accuracy, then
+minimum class recall, accuracy, and threshold proximity to 0.5. The existing
+eligibility guards still require balanced accuracy >= .65 and each class
+recall >= .50; ineligible candidates are ranked by the same balanced objective
+if none qualify. This can trade overall accuracy or deviation recall for
+better aligned recall. No outer test scores are used to choose thresholds.
+
+Completed alignment run: TrainingJob 56, ModelRegistry 22 (inactive).
+The synthetic candidate pool hash matches Job 55 exactly.
+
+Metric                    Job 55 (accuracy selection)   Job 56 (balanced selection)
+Aligned recall            54.71%                        74.64%
+Any-deviation recall      89.38%                        73.14%
+Balanced accuracy         72.04%                        73.89%
+Overall accuracy          80.64%                        73.52%
+Macro F1                  73.05%                        69.60%
+Valgus deviation recall   93.94%                        81.82%
+Varus deviation recall    89.02%                        72.62%
+
+Aligned recall improved in every repeat (73.91%, 75.00%, 75.00%).
+This is a trade-off, not an overall accuracy or F1 improvement. Both recalls
+remain below 80% on held-out real participants. Final selected estimator is
+the symmetric ExtraTrees model with threshold 0.55; its higher inner-selection
+metrics are not substituted for the outer evaluation results above.

@@ -1,0 +1,16 @@
+{
+  "job_id": 55,
+  "model_id": 21,
+  "is_active": false,
+  "manifest_integrity": "verified",
+  "fold_participant_separation": "verified",
+  "real_samples": 365,
+  "candidate_pool": 1707,
+  "final_training_rows": 1022,
+  "real_evaluation_rows_per_repeat": 365,
+  "accuracy": 0.806392694063927,
+  "model_card_status": "blocked",
+  "activation_blockers": [
+    "data_provenance"
+  ]
+}

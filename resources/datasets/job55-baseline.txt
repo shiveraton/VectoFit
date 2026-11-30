@@ -1,0 +1,31 @@
+Frozen baseline before new collection
+
+Selected baseline: TrainingJob 55, ModelRegistry 21.
+Snapshot: resources/datasets/frozen/job55/
+File hashes: resources/datasets/frozen/job55/checksums.json
+
+Real held-out results, 365 repetitions evaluated across three repeats:
+Overall accuracy: 80.64%
+Balanced accuracy / macro recall: 72.04%
+Macro precision: 74.43%
+Macro F1: 73.05%
+Aligned recall: 54.71%
+Any-deviation recall: 89.38%
+Valgus deviation recall: 93.94% on 33 real valgus-labeled repetitions,
+each evaluated three times; these are not 99 independent samples.
+
+Final fit: symmetric ExtraTrees, 200 trees, min_samples_leaf=5,
+threshold 0.65. Training has 511 bad and 511 good rows, combining
+365 real repetitions with 657 selected synthetic variants. The candidate
+pool includes 1,342 synthetic variants; not all enter the final fit.
+
+The archive preserves the job, source Job 46, model, annotation artifacts,
+synthetic candidate sequences, experiment plan/folds/results and relevant code.
+This is a checksummed snapshot, not a database or filesystem write lock.
+Model 21 remains inactive and subject to the existing provenance checks.
+Signing keys and environment secrets are not included in the archive.
+
+Keep new collections in a separate dataset, preserving existing annotations.
+Create new training jobs and output directories for subsequent experiments.
+Compare future models with this frozen baseline on identical evaluation
+samples. Scores on an expanded dataset alone are not directly comparable.

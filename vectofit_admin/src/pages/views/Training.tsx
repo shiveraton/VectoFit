@@ -9,6 +9,8 @@ export default function Training(input: {}) {
   const cx = bindStyles(styles);
   const configurationSection = useRef<HTMLElement | null>(null);
   const {
+    selectedAlgorithmId,
+    setAlgorithm,
     trainingSplit,
     setTrainingSplit,
     testSize,
@@ -74,7 +76,7 @@ export default function Training(input: {}) {
             <h1 data-v-training="">{"Training"}</h1>
             <p data-v-training="">
               {
-                " Train and inspect frontal-plane knee-alignment models using FPPA v2. "
+                " Train and inspect frontal-plane knee-alignment models using FPPA or geometry features. "
               }
             </p>
           </div>
@@ -96,7 +98,7 @@ export default function Training(input: {}) {
         </header>
         <section
           data-v-training=""
-          aria-label="FPPA training history"
+          aria-label="knee-alignment training history"
           className={cx("content-card history-card")}
         >
           <div data-v-training="" className={cx("section-header")}>
@@ -108,7 +110,7 @@ export default function Training(input: {}) {
                 onChange={(event) =>
                   setSelectedJobId(Number(event.target.value))
                 }
-                aria-label="Select an FPPA training run"
+                aria-label="Select an knee-alignment training run"
                 className={cx("job-select")}
               >
                 {each(trainingJobs).map(([_index, job]) => (
@@ -126,14 +128,14 @@ export default function Training(input: {}) {
           {!trainingJobs.length ? (
             <p data-v-training="" className={cx("history-empty")}>
               {
-                " No FPPA v2 runs recorded yet. Start a run to create the first FPPA model. "
+                " No training runs recorded yet. Start a run to create the first model. "
               }
             </p>
           ) : null}
         </section>
         <section
           data-v-training=""
-          aria-label="FPPA training summary"
+          aria-label="knee-alignment training summary"
           className={cx("summary-grid")}
         >
           {each(summaryCards).map(([_index, card]) => (
@@ -198,6 +200,8 @@ export default function Training(input: {}) {
             </div>
           ) : (
               <TrainingConfiguration
+                selectedAlgorithmId={selectedAlgorithmId}
+                onAlgorithmChange={setAlgorithm}
                 trainingSplit={trainingSplit}
                 onSplitChange={setTrainingSplit}
                 testSize={testSize}

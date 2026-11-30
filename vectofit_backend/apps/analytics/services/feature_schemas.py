@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from . import fppa
+from . import fppa, knee_geometry
 from .schemav1 import features
 
 
@@ -13,6 +13,12 @@ class FeatureSchema:
 
 
 SCHEMAS = {
+    knee_geometry.FEATURE_SCHEMA_VERSION: FeatureSchema(
+        version=knee_geometry.FEATURE_SCHEMA_VERSION,
+        feature_order=knee_geometry.FEATURE_ORDER,
+        prediction_target="knee_alignment",
+        trainable=True,
+    ),
     features.FEATURE_SCHEMA_VERSION: FeatureSchema(
         version=features.FEATURE_SCHEMA_VERSION,
         feature_order=tuple(features.FEATURE_ORDER),
@@ -49,3 +55,11 @@ def schema_for_target(prediction_target: str) -> FeatureSchema:
 
 def schema_for_version(version: str) -> FeatureSchema | None:
     return SCHEMAS.get(version)
+
+
+def schema_for_training(prediction_target, algorithm):
+    if algorithm == "geometry_auto":
+        if prediction_target != "knee_alignment":
+            raise ValueError("Geometry training supports knee alignment only.")
+        return SCHEMAS[knee_geometry.FEATURE_SCHEMA_VERSION]
+    return schema_for_target(prediction_target)

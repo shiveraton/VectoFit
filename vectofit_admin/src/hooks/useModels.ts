@@ -9,7 +9,7 @@ export function useModels() {
   const [selection, setSelection] = useState<number | null>(null);
   const [activationMessage, setActivationMessage] = useState<string | null>(null);
   const registry = useQuery({ queryKey: queryKeys.models, queryFn: modelService.getModels });
-  const models = (registry.data ?? []).filter(model => model.prediction_target === 'knee_alignment' && model.feature_schema_version === 'fppa_v2');
+  const models = (registry.data ?? []).filter(model => model.prediction_target === 'knee_alignment' && ['fppa_v2', 'knee_geometry_v1'].includes(model.feature_schema_version));
   const selectedModelId = selection ?? models.find(model => model.is_active)?.id ?? models[0]?.id ?? null;
   const state = useQuery({ queryKey: queryKeys.model(selectedModelId ?? 0), queryFn: () => modelService.getModelState(selectedModelId!), enabled: selectedModelId !== null });
   const activate = useMutation({ mutationFn: modelService.activateModel, onSuccess: async model => {

@@ -1,0 +1,35 @@
+Movement feature comparison against Job 46
+
+Run from vectofit_backend:
+.venv/Scripts/python.exe manage.py compare_job_movement --job 46 --output-dir debug_outputs/job46_movement_paired
+
+The experiment reads the completed job's frozen targets, original features,
+participant groups, and all 15 outer partitions. It does not change labels,
+register models, or activate models. Each baseline model is refitted using
+its saved selection; every baseline prediction must match the original job.
+
+The experimental arm adds 12 symmetric FPPA movement summaries: minimum,
+maximum, and left/right difference for each of these four measurements:
+- Maximum signed inward angle across valid frames.
+- Fraction of valid sampled frames above the existing 10-degree cutoff.
+- Maximum inward angle relative to the initial fifth of the repetition.
+- Median ascent angle minus median descent angle, excluding the bottom frame.
+
+Missing frames retain their original positions when splitting phases.
+Missing phases or initial frames produce missing features, imputed only in
+training folds. Duration is a sampled-frame fraction, not elapsed seconds.
+
+Both arms use the same original profiles, model candidates, and threshold
+grid. The experimental arm uses three participant GroupKFold inner splits.
+Results are exploratory because these participants informed prior experiments.
+Fold results are resumable; use a new directory if inputs or plans change.
+The final summary is debug_outputs/job46_movement_paired/summary.json.
+
+Completed result
+Baseline accuracy: 80.73%; movement accuracy: 78.45% (-2.28 percentage points).
+Balanced accuracy: 71.14% versus 69.74%.
+Movement repeat accuracies: 77.53%, 76.99%, 80.82%; all below baseline.
+All 1,095 baseline predictions matched Job 46 exactly.
+Seven focused movement/comparison tests passed; compilation passed.
+Ruff was unavailable in the local virtual environment.
+Decision: retain Job 46; do not integrate these features into regular training.

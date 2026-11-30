@@ -54,6 +54,7 @@ class TrainingJobSerializer(serializers.ModelSerializer):
         test_ids = manifest.get("test_sample_ids", [])
         return {
             "manifest_version": manifest.get("manifest_version"),
+            "label_source": manifest.get("label_source"),
             "sample_count": len(samples),
             "train_sample_count": len(train_ids),
             "test_sample_count": len(test_ids),
@@ -151,7 +152,37 @@ class TrainingJobRequestSerializer(serializers.Serializer):
         dataset_ids = attrs["dataset_ids"]
         angle = attrs["view_angle"]
         target = attrs["prediction_target"]
-        schema = schema_for_target(target)
+        if target == TrainingJob.PredictionTarget.KNEE_ALIGNMENT:
+            from .services.label_policy import resolve_label_source
+
+            try:
+                attrs["label_source"] = resolve_label_source()
+            except ValueError as exc:
+                raise serializers.ValidationError(
+                    {"prediction_target": str(exc)}
+                ) from exc
+        from apps.analytics.services.feature_schemas import schema_for_training
+
+        try:
+            schema = schema_for_training(target, attrs["algorithm"])
+        except ValueError as exc:
+            raise serializers.ValidationError({"algorithm": str(exc)}) from exc
+        if attrs["algorithm"] == TrainingJob.Algorithm.GEOMETRY:
+            if self.initial_data.get("hyperparameters"):
+                raise serializers.ValidationError(
+                    {
+                        "hyperparameters": "Geometry mode selects its settings inside training folds."
+                    }
+                )
+            if attrs.get("feature_selection") and set(
+                attrs["feature_selection"]
+            ) != set(schema.feature_order):
+                raise serializers.ValidationError(
+                    {
+                        "feature_selection": "Geometry mode requires the complete feature schema for automatic profile selection."
+                    }
+                )
+            attrs["hyperparameters"] = {}
         selected_features = attrs.get("feature_selection")
         if target == TrainingJob.PredictionTarget.KNEE_ALIGNMENT:
             if angle != "frontal":
@@ -231,10 +262,14 @@ class TrainingJobRequestSerializer(serializers.Serializer):
                         f"{dataset.name}: no labelled samples for {angle}"
                     )
             elif target == TrainingJob.PredictionTarget.KNEE_ALIGNMENT:
-                from apps.datasets.services.knee_label import final_knee_target
+                from .services.label_policy import training_label_evidence
 
-                for sample in samples:
-                    target_value = final_knee_target(sample)
+                for sample in samples.select_related(
+                    "knee_adjudication"
+                ).prefetch_related("knee_annotation_records"):
+                    target_value = training_label_evidence(
+                        sample, attrs["label_source"]
+                    )["target"]
                     if target_value in {"good", "bad"}:
                         target_classes.add(target_value)
             else:
@@ -272,11 +307,29 @@ class TrainingJobRequestSerializer(serializers.Serializer):
             )
 
         if (
+            attrs["algorithm"] == TrainingJob.Algorithm.GEOMETRY
+            and len(participant_ids) < 4
+        ):
+            raise serializers.ValidationError(
+                {
+                    "split_strategy": "Geometry selection needs at least four participants."
+                }
+            )
+
+        if (
             attrs["split_strategy"] == TrainingJob.TrainingSplit.HOLDOUT
             and len(participant_ids) < 3
         ):
             raise serializers.ValidationError(
                 {"split_strategy": "Holdout needs at least three participants."}
+            )
+
+        if (
+            attrs["split_strategy"] == TrainingJob.TrainingSplit.GROUPED_K_FOLD
+            and len(participant_ids) < 5
+        ):
+            raise serializers.ValidationError(
+                {"split_strategy": "Grouped 5-Fold needs at least five participants."}
             )
 
         if target == TrainingJob.PredictionTarget.BINARY_FORM and binary_classes != {
@@ -345,10 +398,16 @@ class ModelPredictionRequestSerializer(serializers.Serializer):
         choices=TrainingJob.PredictionTarget.choices
     )
     feature_schema_version = serializers.CharField(max_length=48)
-    features = serializers.DictField(child=serializers.FloatField(), allow_empty=False)
+    features = serializers.DictField(
+        child=serializers.FloatField(allow_null=True), allow_empty=False
+    )
 
     def validate_features(self, value):
-        invalid = [name for name, number in value.items() if not math.isfinite(number)]
+        invalid = [
+            name
+            for name, number in value.items()
+            if number is not None and not math.isfinite(number)
+        ]
         if invalid:
             raise serializers.ValidationError(
                 f"Features must be finite numbers: {invalid}"

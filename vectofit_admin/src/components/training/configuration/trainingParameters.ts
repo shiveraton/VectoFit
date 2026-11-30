@@ -99,5 +99,5 @@ export const TRAINING_PARAMETER_DEFINITIONS: TrainingParameterDefinition[] = [
 ];
 
 export const FIXED_TRAINING_SETTINGS = [
-  { label: "Evaluation", value: "Leave one participant out (LOPO)" },
+  { label: "Grouping", value: "Participant" },
 ];

@@ -5,7 +5,7 @@ export type PredictionTarget = "binary_form" | "error_type" | "knee_alignment";
 
 export type TrainingJobStatus = "PENDING" | "RUNNING" | "COMPLETED" | "FAILED";
 
-export type TrainingSplit = "holdout" | "leave_one_participant_out";
+export type TrainingSplit = "holdout" | "grouped_k_fold" | "leave_one_participant_out";
 
 export interface TrainingJob {
   id: number;
@@ -46,7 +46,7 @@ export interface FeatureOption {
 }
 
 export interface AlgorithmOption {
-  id: "xgboost";
+  id: "xgboost" | "geometry_auto";
   code: string;
   name: string;
   description: string;
@@ -78,7 +78,7 @@ export const trainingService = {
     algorithm: string;
     view_angle: ViewAngle;
     prediction_target: PredictionTarget;
-    feature_selection: string[];
+    feature_selection?: string[];
     hyperparameters: Record<string, unknown>;
     split_strategy: TrainingSplit;
     test_size?: number;
@@ -129,6 +129,12 @@ export const trainingService = {
   getAvailableAlgorithms(): AlgorithmOption[] {
     return [
       {
+        id: "geometry_auto",
+        code: "geometry",
+        name: "Geometry with nested selection",
+        description: "Selects geometry features, model settings and decision threshold using inner participant folds.",
+      },
+      {
         id: "xgboost",
         code: "xgb",
         name: "XGBoost",
@@ -140,6 +146,16 @@ export const trainingService = {
 
   getSplitStrategy(): SplitStrategyOption[] {
     return [
+      {
+        id: "holdout",
+        name: "Holdout by participant",
+        description: "Reserves participants for one held-out test set.",
+      },
+      {
+        id: "grouped_k_fold",
+        name: "Grouped 5-Fold",
+        description: "Tests each participant once across five folds.",
+      },
       {
         id: "leave_one_participant_out",
         name: "Leave one participant out (LOPO)",

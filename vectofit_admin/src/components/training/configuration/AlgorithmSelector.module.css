@@ -4,6 +4,24 @@
   padding: 24px 22px;
   border-bottom: 1px solid var(--vf-border-light);
 }
+.configuration-section select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--vf-border);
+  border-radius: 8px;
+  background: var(--vf-surface, #ffffff);
+  color: var(--vf-text);
+  font: inherit;
+}
+.configuration-section select:focus-visible {
+  outline: 2px solid var(--vf-orange-dark);
+  outline-offset: 2px;
+}
+.configuration-section p {
+  color: var(--vf-light-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
 .configuration-label[data-v-algorithm-selector] {
   display: flex;
   align-items: flex-start;
