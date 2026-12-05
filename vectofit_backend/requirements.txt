@@ -33,7 +33,7 @@ joblib==1.4.2
 kiwisolver==1.5.0
 kombu==5.2.4
 matplotlib==3.9.4
-mediapipe==0.10.14
+mediapipe==0.10.21
 ml_dtypes==0.5.3
 numpy==1.26.4
 opencv-contrib-python==4.11.0.86
