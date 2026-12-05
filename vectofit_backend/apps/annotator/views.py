@@ -1,10 +1,10 @@
-from apps.analytics.utils.file_resolver import resolved_video_path, VideoResolutionError
-import cv2
+import math
 from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model, login, logout
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError, transaction
+from django.db.models import F, Prefetch
 from django.http import Http404
 from django.middleware.csrf import get_token
 from django.shortcuts import get_object_or_404
@@ -153,8 +153,22 @@ def eligible_samples(user):
     )
 
 
+def sample_fps(sample):
+    first, second = sample.first_pose or {}, sample.next_pose or {}
+    fps = first.get("native_fps")
+    if isinstance(fps, (int, float)) and math.isfinite(fps) and fps > 0:
+        return float(fps)
+    frames = (second.get("frame_index") or 0) - (first.get("frame_index") or 0)
+    elapsed = (second.get("timestamp_ms") or 0) - (first.get("timestamp_ms") or 0)
+    return frames * 1000 / elapsed if frames > 0 and elapsed > 0 else 0.0
+
+
 def sample_data(sample, user, fps=None):
-    record = latest_annotation(sample, user)
+    records = getattr(sample, "session_annotations", None)
+    if records is None:
+        record = latest_annotation(sample, user)
+    else:
+        record = records[0] if records else None
     annotation = record.annotation if record else None
     rep, video = sample.rep_assessment, sample.dataset_video
     return {
@@ -195,27 +209,22 @@ class SessionView(PublicView):
         samples = list(
             eligible_samples(request.user)
             .filter(dataset_id=dataset_id)
+            .annotate(
+                first_pose=F("rep_assessment__landmark_series__0"),
+                next_pose=F("rep_assessment__landmark_series__1"),
+            )
+            .defer("rep_assessment__landmark_series")
+            .prefetch_related(Prefetch(
+                "knee_annotation_records",
+                queryset=KneeAnnotation.objects.filter(annotator=request.user).order_by("-created_at", "-id"),
+                to_attr="session_annotations",
+            ))
             .order_by("dataset_video_id", "rep_assessment__rep_number", "id")
         )
         if not samples:
             raise Http404
-        fps = {}
-        for sample in samples:
-            video = sample.dataset_video
-            if video is None:
-                continue
-            if video.pk not in fps:
-                try:
-                    with resolved_video_path(video.video_file) as video_path:
-                        cap = cv2.VideoCapture(video_path)
-                        try:
-                            fps[video.pk] = float(cap.get(cv2.CAP_PROP_FPS) or 0)
-                        finally:
-                            cap.release()
-                except (VideoResolutionError, OSError, cv2.error):
-                    fps[video.pk] = 0.0
         rows = [
-            sample_data(sample, request.user, fps.get(sample.dataset_video_id))
+            sample_data(sample, request.user, sample_fps(sample))
             for sample in samples
         ]
         return Response(

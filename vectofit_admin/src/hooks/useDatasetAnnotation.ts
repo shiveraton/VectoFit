@@ -222,7 +222,7 @@ export function useDatasetAnnotation(datasetId: number) {
       : null,
     isLoading: query.isFetching,
     isSaving,
-    error: error || (query.error ? "Unable to load annotation data." : null),
+    error: error || (query.error ? annotationRequestError(query.error, "Unable to load annotation data.") : null),
     setKneeGrade: (side: "left" | "right", grade: KneeAlignmentGrade | null) =>
       setAnnotation((previous) => {
         let direction = previous[side].direction;

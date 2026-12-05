@@ -62,9 +62,7 @@ class AssignmentAccessTests(APITestCase):
         self.assert_denied()
         self.assertFalse(KneeAnnotation.objects.exists())
 
-    @patch("apps.annotator.views.cv2.VideoCapture")
-    def test_assigned_user_can_list_read_rate_and_access_video(self, capture):
-        capture.return_value.get.return_value = 30
+    def test_assigned_user_can_list_read_rate_and_access_video(self):
         response = self.client.get(self.base + "datasets/")
         self.assertEqual([row["id"] for row in response.data], [self.dataset.pk])
         self.assertEqual(self.client.get(self.base + f"datasets/{self.dataset.pk}/session/").status_code, 200)
@@ -96,6 +94,40 @@ class AssignmentAccessTests(APITestCase):
         self.assertEqual(response.data["knee_annotation"], annotation)
         self.assertEqual(response.data["target_label"], "bad")
         self.assertEqual(KneeAnnotation.objects.filter(sample=self.sample, annotator=self.user).count(), 2)
+
+    def test_session_uses_stored_fps_and_prefetches_only_own_latest_rating(self):
+        rep = self.sample.rep_assessment
+        rep.landmark_series = [{"native_fps": 29.329458388375166}]
+        rep.save(update_fields=["landmark_series"])
+        annotation = {
+            "left": {"grade": "aligned", "direction": "none"},
+            "right": {"grade": "aligned", "direction": "none"},
+            "notes": "",
+        }
+        KneeAnnotation.objects.create(sample=self.sample, annotator=self.user, annotation=annotation)
+        KneeAnnotation.objects.create(sample=self.sample, annotator=self.user, annotation=None)
+        KneeAnnotation.objects.create(sample=self.sample, annotator=self.other, annotation=annotation)
+        from apps.annotator.views import SessionView
+        from rest_framework.test import force_authenticate
+
+        request = APIRequestFactory().get(self.base + f"datasets/{self.dataset.pk}/session/")
+        force_authenticate(request, user=self.user)
+        with self.assertNumQueries(2), patch("django.core.files.storage.FileSystemStorage.open", side_effect=AssertionError("Session must not read videos")):
+            response = SessionView.as_view()(request, dataset_id=self.dataset.pk)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["samples"][0]["video_fps"], 29.329458388375166)
+        self.assertIsNone(response.data["samples"][0]["knee_annotation"])
+
+    def test_session_derives_legacy_fps_from_stored_timestamps(self):
+        rep = self.sample.rep_assessment
+        rep.landmark_series = [
+            {"frame_index": 30, "timestamp_ms": 1000},
+            {"frame_index": 90, "timestamp_ms": 3000},
+        ]
+        rep.save(update_fields=["landmark_series"])
+        response = self.client.get(self.base + f"datasets/{self.dataset.pk}/session/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["samples"][0]["video_fps"], 30)
 
     @skipUnless(connection.vendor == "postgresql", "Requires PostgreSQL schema alteration")
     def test_rating_save_after_repairing_legacy_timestamp_column(self):
